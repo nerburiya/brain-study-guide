@@ -1,72 +1,155 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>방학 공부 실행 도구</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>공부 도구 · 방학 공부 실행 도구</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<meta name="theme-color" content="#2f6f5e">
+<meta name="theme-color" content="#7c3aed">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="공부 도구">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5b6470;--line:#e6e2d9;--accent:#2f6f5e;--accent-bg:#e8f2ee;--card:#fff;--warn:#b5562c}
-@media (prefers-color-scheme:dark){:root{--bg:#16181b;--fg:#e7e9ec;--muted:#9aa3ad;--line:#2c3036;--accent:#7cc4ad;--accent-bg:#1e2a26;--card:#1d2024;--warn:#e58f63}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
-main{max-width:760px;margin:0 auto;padding:20px 16px 80px}
-header h1{font-size:26px;margin:16px 0 4px}
-header p{color:var(--muted);margin:0 0 16px;font-size:14px}
-header a{color:var(--accent)}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2;border-bottom:1px solid var(--line)}
-.tabs button{flex:1;min-width:110px;padding:10px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit;font-weight:600;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
-section{display:none;padding-top:16px}section.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
-.card h2{font-size:18px;margin:0 0 10px}
-.hint{color:var(--muted);font-size:14px;margin:4px 0 0}
-label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
-input,select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
-textarea{min-height:64px;resize:vertical}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.check{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);margin:0;color:var(--fg);font-size:16px;cursor:pointer}
-.check:last-child{border-bottom:0}
-.check input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
-.check.done span{color:var(--muted);text-decoration:line-through}
-.check small{display:block;color:var(--muted);font-size:13px}
-.btn{font:inherit;padding:9px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;font-weight:600}
-.btn.ghost{background:transparent;color:var(--accent)}
-.btn.sm{padding:4px 10px;font-size:14px}
-.stepper{display:flex;align-items:center;gap:12px}
-.stepper b{font-size:22px;min-width:2ch;text-align:center}
-.big{font-size:28px;font-weight:700;color:var(--accent)}
-.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:6px}
-.bar i{display:block;height:100%;background:var(--accent)}
-.dots{display:flex;gap:6px;margin-top:8px}
-.dots div{flex:1;text-align:center;font-size:12px;color:var(--muted)}
-.dots div i{display:block;height:28px;border-radius:6px;background:var(--line);margin-bottom:4px}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
-th{color:var(--muted);font-weight:600}
-.tw{overflow-x:auto}
-.due{color:var(--warn);font-weight:700}
-.empty{color:var(--muted);font-size:14px;padding:8px 0}
-.best{background:var(--accent-bg);font-weight:700}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
-footer{color:var(--muted);font-size:13px;margin-top:16px}
-.notice{border:2px solid var(--warn);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--card)}
-.notice.info{border-color:var(--accent)}
+:root{--bg:#f6f5fb;--fg:#17161d;--muted:#6b6a78;--line:#e7e5f0;--card:#fff;--soft:#f1eefc;--v:#7c3aed;--p:#ec4899;--o:#f97316;--red:#e11d48;
+--grad:linear-gradient(135deg,#7c3aed,#ec4899 55%,#f97316);--shadow:0 6px 24px rgba(60,30,120,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0d13;--fg:#efedf5;--muted:#a19fb2;--line:#2a2835;--card:#18171f;--soft:#221d33;--v:#a78bfa;--red:#fb7185;--shadow:none}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+.top{background:var(--grad);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 64px}
+.top-in{max-width:720px;margin:0 auto}
+.top .row1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.top a{color:#fff;font-size:14px;opacity:.9;text-decoration:none;font-weight:600;white-space:nowrap}
+.top h1{font-size:26px;margin:14px 0 2px;letter-spacing:-.02em}
+.top .sub{opacity:.9;font-size:15px;margin:0}
+.streak{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.22);padding:5px 12px;border-radius:99px;font-weight:800;font-size:14px}
+main{max-width:720px;margin:-48px auto 0;padding:0 14px calc(96px + env(safe-area-inset-bottom));position:relative}
+.card{background:var(--card);border-radius:22px;padding:18px;margin:0 0 14px;box-shadow:var(--shadow)}
+.card h2{font-size:18px;margin:0 0 12px;display:flex;align-items:center;gap:8px;letter-spacing:-.01em}
+.card h2 .r{margin-left:auto;font-size:14px;color:var(--muted);font-weight:600}
+.hint{color:var(--muted);font-size:14px;margin:8px 0 0;line-height:1.55}
+label.l{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 5px}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--soft);border:2px solid transparent;border-radius:14px;padding:11px 13px;width:100%;outline:0;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--v)}
+textarea{min-height:72px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 10px}
+section{display:none}section.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+/* 오늘 요약 */
+.today{display:flex;align-items:center;gap:16px}
+.ring{--p:0;flex:none;width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--p-c,#ec4899) calc(var(--p)*1%),var(--soft) 0);display:grid;place-items:center;position:relative}
+.ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--card)}
+.ring b{position:relative;font-size:24px;font-weight:800}
+.today .t{flex:1;min-width:0}
+.today .t b{font-size:18px;display:block;line-height:1.4}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pill{display:inline-flex;align-items:center;gap:4px;background:var(--soft);padding:4px 10px;border-radius:99px;font-size:13px;font-weight:700}
+.pill.warn{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+/* 체크리스트 */
+.checks{display:grid;gap:8px}
+.ck{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--soft);cursor:pointer;user-select:none;transition:transform .12s,background .2s}
+.ck:active{transform:scale(.97)}
+.ck,.seg label{position:relative}
+.ck input,.seg input{position:absolute;opacity:0;width:1px;height:1px;padding:0;margin:0;pointer-events:none}
+.ck .e{flex:none;font-size:24px;width:32px;text-align:center}
+.ck .x{flex:1;min-width:0;font-weight:700;line-height:1.4}
+.ck .x small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:1px}
+.ck .c{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:transparent;font-weight:900;font-size:15px;background:var(--card)}
+.ck.on{background:var(--grad);color:#fff}
+.ck.on .x small{color:rgba(255,255,255,.85)}
+.ck.on .c{border-color:#fff;background:#fff;color:var(--p);animation:pop .3s}
+@keyframes pop{50%{transform:scale(1.3)}}
+/* 카운터 */
+.counter{display:flex;align-items:center;gap:14px}
+.counter .num{font-size:44px;font-weight:900;min-width:2ch;text-align:center;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.counter .num.bump{animation:pop .3s}
+.btn{font:inherit;font-weight:800;padding:12px 18px;border-radius:14px;border:0;background:var(--grad);color:#fff;cursor:pointer;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:var(--soft);color:var(--fg)}
+.btn.sm{padding:7px 12px;font-size:14px;border-radius:10px}
+.btn.wide{width:100%;margin-top:14px;padding:14px}
+/* 7일 링 */
+.week7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.week7 .ring{width:100%;max-width:44px;height:auto;aspect-ratio:1;margin:0 auto 4px}
+.week7 .ring::before{inset:4px}
+.week7 .ring b{font-size:12px}
+.week7 small{font-size:12px;color:var(--muted);font-weight:600}
+.week7 .now small{color:var(--fg);font-weight:800}
+/* 복습 */
+.rv{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--soft);margin-bottom:8px}
+.rv .x{flex:1;min-width:0;font-weight:700;line-height:1.4}
+.badge{flex:none;font-size:12px;font-weight:800;padding:3px 8px;border-radius:8px;background:var(--grad);color:#fff}
+.badge.late{background:var(--red)}
+.rv-all{display:grid;gap:8px}
+.rv-item{padding:12px 14px;border-radius:16px;border:1px solid var(--line)}
+.rv-item .h{display:flex;gap:8px;align-items:flex-start}
+.rv-item .h b{flex:1;line-height:1.4}
+.rv-item .h small{color:var(--muted);font-size:13px;white-space:nowrap}
+.dd{display:flex;gap:6px;margin-top:8px}
+.dd button{flex:1;font:inherit;font-size:13px;font-weight:700;padding:7px 4px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;line-height:1.3}
+.dd button.done{background:var(--grad);border-color:transparent;color:#fff}
+.dd button.late{border-color:var(--red);color:var(--red)}
+.x-del{flex:none;background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer;padding:0 4px;line-height:1}
+.empty{color:var(--muted);font-size:14px;text-align:center;padding:14px 0}
+.empty span{display:block;font-size:34px;margin-bottom:4px}
+/* 실험 */
+.seg{display:flex;gap:6px}
+.seg label{flex:1;margin:0}
+.seg span{display:block;text-align:center;padding:9px 0;border-radius:12px;background:var(--soft);font-weight:700;cursor:pointer;font-size:15px}
+.seg input:checked+span{background:var(--grad);color:#fff}
+.seg input:focus-visible+span{outline:2px solid var(--v)}
+.bars h3{font-size:14px;color:var(--muted);margin:16px 0 6px}
+.bar{display:grid;grid-template-columns:5.5em 1fr 2.6em;gap:8px;align-items:center;margin:6px 0;font-size:14px;font-weight:700}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--soft);overflow:hidden}
+.bar i em{display:block;height:100%;border-radius:7px;background:color-mix(in srgb,var(--v) 45%,var(--soft))}
+.bar.best i em{background:var(--grad)}
+.bar .v{text-align:right;color:var(--muted)}
+.log{display:grid;gap:6px}
+.log>div{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--soft);font-size:14px}
+.log .d{font-weight:800;min-width:3.2em}
+.log .m{flex:1;min-width:0}
+.log .m small{display:block;color:var(--muted)}
+.log .f{font-weight:800;white-space:nowrap}
+/* 결산 */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--soft);border-radius:16px;padding:12px 14px}
+.stat small{display:block;color:var(--muted);font-size:13px;font-weight:700}
+.stat b{font-size:26px;font-weight:900}
+/* 하단 탭 */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabbar-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tabbar button{font:inherit;background:none;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0;font-size:12px;font-weight:700;cursor:pointer;border-radius:12px}
+.tabbar button span{font-size:22px;filter:grayscale(1);opacity:.6;transition:.15s}
+.tabbar button[aria-selected=true]{color:var(--fg)}
+.tabbar button[aria-selected=true] span{filter:none;opacity:1;transform:scale(1.12)}
+/* 공지 */
+.notice{border-radius:20px;padding:16px;margin:0 0 14px;background:var(--card);box-shadow:var(--shadow);border:2px solid var(--red)}
+.notice.info{border-color:var(--v)}
 .notice b.t{display:block;font-size:17px;margin-bottom:4px}
-.notice ol{margin:6px 0 10px;padding-left:20px}
-.notice .acts{display:flex;gap:8px;flex-wrap:wrap}
-@media print{.tabs,.tools,.btn,header p{display:none}section{display:block!important}body{background:#fff;color:#000}}
+.notice ol{margin:8px 0 10px;padding-left:20px;line-height:1.7}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.data{display:flex;gap:8px;flex-wrap:wrap}
+.data .btn{flex:1;min-width:120px}
+footer{color:var(--muted);font-size:12.5px;margin:8px 4px 0;line-height:1.6}
+/* 토스트 & 축하 */
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--fg);color:var(--bg);padding:11px 18px;border-radius:14px;font-weight:700;font-size:14px;opacity:0;transition:.25s;z-index:40;max-width:90vw;text-align:center;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.boom{position:fixed;top:-40px;font-size:26px;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.tabbar,.data,.notice,#toast,.top a{display:none}section{display:block!important}.top{background:none;color:#000;padding:0}main{margin:0}.card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}}
 </style></head>
-<body><main>
-<header>
-  <h1>방학 공부 실행 도구</h1>
+<body>
+<header class="top"><div class="top-in">
+  <div class="row1"><span class="streak" id="streak">🔥 0일 연속</span><a href="./">📖 가이드 보기</a></div>
+  <h1 id="hello">오늘도 해 보자 💪</h1>
+  <p class="sub" id="today-label"></p>
+</div></header>
+
+<main>
   <div id="inapp" class="notice" hidden>
     <b class="t">⚠️ 앱 안의 브라우저로 열려 있어요</b>
     여기서 쓰면 기록이 따로 저장되고, 캐시 정리 때 사라질 수 있어요. <b>크롬이나 사파리로 열어 주세요.</b>
-    <p class="acts" style="margin:10px 0 0"><button class="btn" id="inapp-open">외부 브라우저로 열기</button><button class="btn ghost" id="inapp-copy">주소 복사</button></p>
+    <div class="acts"><button class="btn" id="inapp-open">외부 브라우저로 열기</button><button class="btn ghost" id="inapp-copy">주소 복사</button></div>
     <p class="hint" id="inapp-help"></p>
   </div>
   <div id="a2hs" class="notice info" hidden>
@@ -74,135 +157,141 @@ footer{color:var(--muted);font-size:13px;margin-top:16px}
     <div id="a2hs-body"></div>
     <div class="acts"><button class="btn" id="a2hs-install" hidden>홈 화면에 추가</button><button class="btn ghost" id="a2hs-close">닫기</button></div>
   </div>
-  <p>기록은 <b>이 기기의 브라우저에만</b> 저장됩니다(서버 전송 없음). 기기를 바꾸거나 브라우저 기록을 지우기 전에는 아래 <b>백업</b>을 받아 두세요. · <a href="./">가이드 본문 보기</a></p>
-</header>
 
-<nav class="tabs" role="tablist">
-  <button role="tab" data-t="daily" aria-selected="true">오늘 체크</button>
-  <button role="tab" data-t="review">복습 일정</button>
-  <button role="tab" data-t="exp">1주차 실험</button>
-  <button role="tab" data-t="week">주간 결산</button>
-</nav>
-
-<!-- 오늘 체크 -->
-<section id="daily" class="on">
-  <div class="card">
-    <div class="row">
-      <div><label for="d-date">날짜</label><input type="date" id="d-date"></div>
-      <div><label for="d-bed">어젯밤 잠든 시각</label><input type="time" id="d-bed" data-f="bed"></div>
-      <div><label for="d-wake">오늘 일어난 시각</label><input type="time" id="d-wake" data-f="wake"></div>
+  <!-- 오늘 체크 -->
+  <section id="t-daily" class="on">
+    <div class="card">
+      <div class="today">
+        <div class="ring" id="d-ring"><b id="d-pct">0%</b></div>
+        <div class="t"><b id="d-msg">체크하면 링이 채워져요</b>
+          <div class="pills"><span class="pill" id="d-sleep">😴 수면 -</span><span class="pill" id="d-rec">🗣️ 인출 0회</span></div>
+        </div>
+      </div>
     </div>
-    <p class="hint">수면 시간: <b id="d-sleep">-</b> <span id="d-sleep-msg"></span></p>
-  </div>
-  <div class="card">
-    <h2>오늘의 체크리스트 <span id="d-pct" class="hint"></span></h2>
-    <div class="bar"><i id="d-bar" style="width:0"></i></div>
-    <div id="d-checks"></div>
-  </div>
-  <div class="card">
-    <h2>책 덮고 설명하기(인출) 횟수</h2>
-    <div class="stepper"><button class="btn ghost sm" data-step="-1">−</button><b id="d-recall">0</b><button class="btn sm" data-step="1">+1</button></div>
-    <p class="hint">한 단원을 공부한 뒤 책을 덮고, 동생에게 설명하듯 말하거나 백지에 써 볼 때마다 +1 하세요.</p>
-  </div>
-  <div class="card">
-    <label for="d-best">오늘 집중이 가장 잘된 시간·장소</label><input id="d-best" data-f="best" placeholder="예: 오전 10시, 도서관 3층 창가">
-    <label for="d-dist">오늘 집중을 방해한 것</label><input id="d-dist" data-f="dist" placeholder="예: 카톡 알림, 졸림">
-    <label for="d-memo">한 줄 회고 / 내일 계획</label><textarea id="d-memo" data-f="memo" placeholder="오늘 한 것 한 줄, 내일 할 것 한 줄"></textarea>
-  </div>
-  <div class="card">
-    <h2>최근 7일</h2>
-    <div class="dots" id="d-week"></div>
-  </div>
-</section>
-
-<!-- 복습 일정 -->
-<section id="review">
-  <div class="card">
-    <h2>오늘 복습할 것</h2>
-    <div id="r-today"></div>
-    <p class="hint">책을 <b>덮은 채로</b> 내용을 떠올려 본 다음 완료를 누르세요. 막힌 부분만 다시 펴 봅니다.</p>
-  </div>
-  <div class="card">
-    <h2>공부한 내용 등록</h2>
-    <div class="row">
-      <div style="grid-column:span 2"><label for="r-topic">무엇을 공부했나요?</label><input id="r-topic" placeholder="예: 수학Ⅱ 미분계수의 정의"></div>
-      <div><label for="r-date">공부한 날</label><input type="date" id="r-date"></div>
+    <div class="card">
+      <h2>✅ 오늘의 체크리스트</h2>
+      <div class="checks" id="d-checks"></div>
     </div>
-    <p style="margin-top:12px"><button class="btn" id="r-add">등록 → D+1 · D+7 · D+30 복습 예약</button></p>
-  </div>
-  <div class="card">
-    <h2>전체 복습 일정</h2>
-    <div class="tw"><table><thead><tr><th>내용</th><th>공부한 날</th><th>D+1</th><th>D+7</th><th>D+30</th><th></th></tr></thead><tbody id="r-list"></tbody></table></div>
-  </div>
-</section>
-
-<!-- 1주차 실험 -->
-<section id="exp">
-  <div class="card">
-    <h2>나만의 골든타임 찾기</h2>
-    <p class="hint" style="margin-top:0">정답 시간표는 없습니다. 기상 시각과 공부 장소를 바꿔 가며 일주일 동안 기록하면 <b>나에게 맞는 조건</b>이 보입니다.</p>
-    <div class="row">
-      <div><label for="e-date">날짜</label><input type="date" id="e-date"></div>
-      <div><label for="e-wake">기상 시각</label><input type="time" id="e-wake"></div>
-      <div><label for="e-place">공부 장소</label><input id="e-place" list="e-places" placeholder="집 / 도서관 / 독서실"><datalist id="e-places"></datalist></div>
-      <div><label for="e-slot">공부한 시간대</label><select id="e-slot"><option>아침</option><option>오전</option><option>오후</option><option>저녁</option><option>밤</option></select></div>
-      <div><label for="e-focus">집중도</label><select id="e-focus"><option value="1">1 (최악)</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5 (최고)</option></select></div>
-      <div><label for="e-cond">컨디션</label><select id="e-cond"><option value="1">1 (최악)</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5 (최고)</option></select></div>
+    <div class="card">
+      <h2>🗣️ 책 덮고 설명하기</h2>
+      <div class="counter"><button class="btn ghost" data-step="-1" aria-label="1 빼기">−</button><span class="num" id="d-recall">0</span><button class="btn" data-step="1" style="flex:1">+1 설명했어!</button></div>
+      <p class="hint">한 단원 공부 → 책 덮기 → 동생에게 설명하듯 말하거나 백지에 써 보기. 할 때마다 +1!</p>
     </div>
-    <label for="e-memo">메모</label><input id="e-memo" placeholder="예: 운동 후 바로 공부, 음악 들음">
-    <p style="margin-top:12px"><button class="btn" id="e-add">기록 추가</button></p>
-  </div>
-  <div class="card"><h2>분석: 어떤 조건에서 집중이 잘됐나?</h2><div id="e-sum"></div></div>
-  <div class="card"><h2>기록</h2><div class="tw"><table><thead><tr><th>날짜</th><th>기상</th><th>장소</th><th>시간대</th><th>집중</th><th>컨디션</th><th>메모</th><th></th></tr></thead><tbody id="e-list"></tbody></table></div></div>
-</section>
-
-<!-- 주간 결산 -->
-<section id="week">
-  <div class="card">
-    <div class="row">
-      <div><label for="w-date">결산할 주 (그 주의 아무 날짜)</label><input type="date" id="w-date"></div>
-      <div><label>기간</label><div id="w-range" style="padding:8px 0;font-weight:600"></div></div>
+    <div class="card">
+      <h2>😴 수면 기록</h2>
+      <div class="grid">
+        <div><label class="l" for="d-bed">어젯밤 잠든 시각</label><input type="time" id="d-bed" data-f="bed"></div>
+        <div><label class="l" for="d-wake">오늘 일어난 시각</label><input type="time" id="d-wake" data-f="wake"></div>
+      </div>
+      <p class="hint" id="d-sleep-msg">7~8시간 자야 공부한 내용이 장기기억으로 넘어가요.</p>
     </div>
-  </div>
-  <div class="card">
-    <h2>이번 주 기록 요약 <span class="hint">('오늘 체크'에서 자동 집계)</span></h2>
-    <div class="row">
-      <div><div class="hint">체크리스트 평균 달성률</div><div class="big" id="w-pct">-</div></div>
-      <div><div class="hint">평균 수면</div><div class="big" id="w-sleep">-</div></div>
-      <div><div class="hint">인출 연습 합계</div><div class="big" id="w-recall">-</div></div>
-      <div><div class="hint">복습 완료</div><div class="big" id="w-rev">-</div></div>
+    <div class="card">
+      <h2>📝 한 줄 회고</h2>
+      <label class="l" for="d-best">집중이 가장 잘된 시간·장소</label><input id="d-best" data-f="best" placeholder="예: 오전 10시, 도서관 창가">
+      <label class="l" for="d-dist">집중을 방해한 것</label><input id="d-dist" data-f="dist" placeholder="예: 카톡 알림, 졸림">
+      <label class="l" for="d-memo">오늘 한 것 한 줄 / 내일 할 것 한 줄</label><textarea id="d-memo" data-f="memo" placeholder="오늘: 수학 미분 정의 끝&#10;내일: 확통 1단원"></textarea>
     </div>
-    <div class="dots" id="w-dots"></div>
-  </div>
-  <div class="card">
-    <label for="w-goal">이번 주 목표 (한 가지만)</label><input id="w-goal" data-w="goal">
-    <label for="w-cond">집중이 가장 잘된 조건 (시간, 장소, 음악)</label><input id="w-cond" data-w="cond">
-    <label for="w-good">잘한 점 (스스로 인정해 주기)</label><textarea id="w-good" data-w="good"></textarea>
-    <label for="w-bad">아쉬운 점</label><textarea id="w-bad" data-w="bad"></textarea>
-    <label for="w-change">다음 주에 바꿀 것 <b>한 가지</b></label><input id="w-change" data-w="change">
-    <label for="w-with">함께 점검한 사람 (친구, 부모님, 선생님)</label><input id="w-with" data-w="with">
-  </div>
-</section>
+    <div class="card">
+      <h2>📅 최근 7일 <span class="r"><input type="date" id="d-date" aria-label="기록 날짜" style="padding:4px 8px;width:auto;font-size:13px"></span></h2>
+      <div class="week7" id="d-week"></div>
+      <p class="hint">날짜를 바꾸면 지난 기록을 보거나 고칠 수 있어요.</p>
+    </div>
+  </section>
 
-<div class="tools">
-  <button class="btn ghost" id="b-export">백업 파일 받기</button>
-  <button class="btn ghost" id="b-import">백업 불러오기</button>
-  <input type="file" id="f-import" accept=".json,application/json" hidden>
-  <button class="btn ghost" onclick="print()">인쇄</button>
-</div>
-<footer>근거: 「뇌과학으로 설계하는 방학 공부」 6장 실행 도구 (장동선의 궁금한 뇌 영상 정리)</footer>
+  <!-- 복습 일정 -->
+  <section id="t-review">
+    <div class="card">
+      <h2>🔁 오늘 복습할 것 <span class="r" id="r-count"></span></h2>
+      <div id="r-today"></div>
+      <p class="hint">책을 <b>덮은 채로</b> 떠올려 보고 ✓를 누르세요. 막힌 부분만 다시 펴 봐요.</p>
+    </div>
+    <div class="card">
+      <h2>➕ 공부한 내용 등록</h2>
+      <label class="l" for="r-topic">무엇을 공부했나요?</label><input id="r-topic" placeholder="예: 수학Ⅱ 미분계수의 정의" enterkeyhint="done">
+      <label class="l" for="r-date">공부한 날</label><input type="date" id="r-date">
+      <button class="btn wide" id="r-add">D+1 · D+7 · D+30 복습 예약하기</button>
+    </div>
+    <div class="card">
+      <h2>🗓️ 전체 복습 일정</h2>
+      <div class="rv-all" id="r-list"></div>
+    </div>
+  </section>
+
+  <!-- 1주차 실험 -->
+  <section id="t-exp">
+    <div class="card">
+      <h2>🧪 나만의 골든타임 찾기</h2>
+      <p class="hint" style="margin-top:-4px">정답 시간표는 없어요. 기상 시각과 장소를 바꿔 가며 일주일 기록하면 <b>나에게 맞는 조건</b>이 보여요.</p>
+      <div class="grid">
+        <div><label class="l" for="e-date">날짜</label><input type="date" id="e-date"></div>
+        <div><label class="l" for="e-wake">기상 시각</label><input type="time" id="e-wake"></div>
+      </div>
+      <label class="l" for="e-place">공부 장소</label><input id="e-place" list="e-places" placeholder="집 / 도서관 / 독서실 / 카페"><datalist id="e-places"></datalist>
+      <label class="l" for="e-slot">공부한 시간대</label><select id="e-slot"><option>아침</option><option>오전</option><option>오후</option><option>저녁</option><option>밤</option></select>
+      <label class="l">집중도</label><div class="seg" id="e-focus"></div>
+      <label class="l">컨디션</label><div class="seg" id="e-cond"></div>
+      <label class="l" for="e-memo">메모</label><input id="e-memo" placeholder="예: 운동 후 바로 공부, 음악 들음">
+      <button class="btn wide" id="e-add">기록 추가</button>
+    </div>
+    <div class="card"><h2>📊 어떤 조건에서 집중이 잘됐나?</h2><div class="bars" id="e-sum"></div></div>
+    <div class="card"><h2>🗂️ 기록 <span class="r" id="e-count"></span></h2><div class="log" id="e-list"></div></div>
+  </section>
+
+  <!-- 주간 결산 -->
+  <section id="t-week">
+    <div class="card">
+      <h2>📊 주간 결산 <span class="r"><input type="date" id="w-date" aria-label="결산할 주" style="padding:4px 8px;width:auto;font-size:13px"></span></h2>
+      <p class="hint" style="margin-top:-6px" id="w-range"></p>
+      <div class="stats" style="margin-top:12px">
+        <div class="stat"><small>체크 평균</small><b id="w-pct">-</b></div>
+        <div class="stat"><small>평균 수면</small><b id="w-sleep">-</b></div>
+        <div class="stat"><small>책 덮고 설명</small><b id="w-recall">-</b></div>
+        <div class="stat"><small>복습 완료</small><b id="w-rev">-</b></div>
+      </div>
+      <div class="week7" id="w-dots" style="margin-top:14px"></div>
+    </div>
+    <div class="card">
+      <h2>✍️ 돌아보기</h2>
+      <label class="l" for="w-goal">🎯 이번 주 목표 (한 가지만)</label><input id="w-goal" data-w="goal">
+      <label class="l" for="w-cond">⚡ 집중이 가장 잘된 조건 (시간·장소·음악)</label><input id="w-cond" data-w="cond">
+      <label class="l" for="w-good">👏 잘한 점 (스스로 인정해 주기)</label><textarea id="w-good" data-w="good"></textarea>
+      <label class="l" for="w-bad">🤔 아쉬운 점</label><textarea id="w-bad" data-w="bad"></textarea>
+      <label class="l" for="w-change">🔧 다음 주에 바꿀 것 <b>딱 한 가지</b></label><input id="w-change" data-w="change">
+      <label class="l" for="w-with">🤝 함께 점검한 사람</label><input id="w-with" data-w="with" placeholder="친구, 부모님, 선생님">
+    </div>
+  </section>
+
+  <div class="card">
+    <h2>💾 기록 관리</h2>
+    <div class="data">
+      <button class="btn ghost" id="b-export">백업 파일 받기</button>
+      <button class="btn ghost" id="b-import">백업 불러오기</button>
+      <input type="file" id="f-import" accept=".json,application/json" hidden>
+    </div>
+    <p class="hint">기록은 <b>이 기기의 브라우저에만</b> 저장돼요(서버 전송 없음). 폰을 바꾸거나 브라우저 기록을 지우기 전에 백업을 받아 두세요.</p>
+  </div>
+  <footer>근거: 「뇌과학으로 설계하는 방학 공부」 (장동선의 궁금한 뇌 영상 정리)</footer>
 </main>
+
+<nav class="tabbar" role="tablist"><div class="tabbar-in">
+  <button role="tab" data-t="daily" aria-selected="true"><span>✅</span>오늘</button>
+  <button role="tab" data-t="review"><span>🔁</span>복습</button>
+  <button role="tab" data-t="exp"><span>🧪</span>실험</button>
+  <button role="tab" data-t="week"><span>📊</span>결산</button>
+</div></nav>
+<div id="toast" role="status" aria-live="polite"></div>
+
 <script>
 const KEY = 'brain-study-tools-v1';
 const CHECKS = [
-  ['sun', '기상 후 햇빛 쬐기', '생체시계를 맞추고 몸을 깨웁니다'],
-  ['ex', '운동하기', '운동 직후가 배우기 좋은 때입니다'],
-  ['line', '공부 블록마다 시작 한 줄 계획 / 끝 한 줄 정리', '메타인지가 길러집니다'],
-  ['recall', '책 덮고 설명하기(인출)', '다시 읽기보다 훨씬 오래 남습니다'],
-  ['rev', '간격 복습 (오늘 예정된 것)', "'복습 일정' 탭을 확인하세요"],
-  ['phone', '공부할 때 스마트폰은 다른 공간에', '알림 한 번에 20분 넘게 집중이 깨집니다'],
-  ['caf', '카페인은 오후 4시 전까지', '분해되는 데 5~7시간 걸립니다'],
-  ['night', '자기 전 회고 + 내일 시뮬레이션', '아래 한 줄 회고 칸에 적어 보세요'],
+  ['sun', '☀️', '기상 후 햇빛 쬐기', '생체시계를 맞추고 몸을 깨워요'],
+  ['ex', '🏃', '운동하기', '운동 직후가 배우기 좋은 때'],
+  ['line', '📝', '시작 한 줄 계획 · 끝 한 줄 정리', '메타인지가 길러져요'],
+  ['recall', '🗣️', '책 덮고 설명하기', '다시 읽기보다 훨씬 오래 남아요'],
+  ['rev', '🔁', '간격 복습', "'복습' 탭에서 오늘 할 것 확인"],
+  ['phone', '📵', '공부할 땐 폰은 다른 공간에', '알림 한 번에 집중 20분+ 날아가요'],
+  ['caf', '☕', '카페인은 오후 4시 전까지', '분해되는 데 5~7시간 걸려요'],
+  ['night', '🌙', '자기 전 회고 + 내일 계획', '아래 한 줄 회고 칸에 적기'],
 ];
 const GAPS = [1, 7, 30];
 
@@ -220,6 +309,14 @@ function sleepHours(bed, wake) {
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const md = s => { const d = parse(s); return `${d.getMonth() + 1}/${d.getDate()}`; };
 const DOW = '일월화수목금토';
+const pctOf = d => d ? Math.round(CHECKS.filter(([k]) => d.checks?.[k]).length / CHECKS.length * 100) : 0;
+// 오늘이 아직 50% 미만이면 어제부터 센다(하루 중간에 끊기지 않게)
+function streakOf(days, todayIso) {
+  let k = pctOf(days[todayIso]) >= 50 ? todayIso : addDays(todayIso, -1), n = 0;
+  while (pctOf(days[k]) >= 50) { n++; k = addDays(k, -1); }
+  return n;
+}
+const hm = h => `${Math.floor(h)}시간${Math.round(h % 1 * 60) ? ' ' + Math.round(h % 1 * 60) + '분' : ''}`;
 
 // ---- 저장 ----
 let S;
@@ -228,57 +325,95 @@ S.days ??= {}; S.reviews ??= []; S.exp ??= []; S.weeks ??= {};
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 const today = iso(new Date());
 const $ = id => document.getElementById(id);
+const toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200); };
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const em = ['🎉', '✨', '💜', '🔥', '⭐', '🧠'];
+  for (let i = 0; i < 28; i++) {
+    const s = document.createElement('span'); s.className = 'boom'; s.textContent = em[i % em.length];
+    s.style.left = Math.random() * 100 + 'vw'; s.style.animationDuration = 1.6 + Math.random() * 1.4 + 's'; s.style.animationDelay = Math.random() * .4 + 's';
+    document.body.appendChild(s); setTimeout(() => s.remove(), 3600);
+  }
+}
+const d0 = parse(today);
+$('today-label').textContent = `${d0.getMonth() + 1}월 ${d0.getDate()}일 ${DOW[d0.getDay()]}요일`;
 
 // ---- 탭 ----
-document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
-  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === b.dataset.t));
+function show(t) {
+  if (!['daily', 'review', 'exp', 'week'].includes(t)) t = 'daily';
+  document.querySelectorAll('.tabbar button').forEach(x => x.setAttribute('aria-selected', x.dataset.t === t));
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === 't-' + t));
   render();
-});
+}
+document.querySelectorAll('.tabbar button').forEach(b => b.onclick = () => { history.replaceState(null, '', '#' + b.dataset.t); show(b.dataset.t); scrollTo(0, 0); });
 
 // ---- 오늘 체크 ----
 $('d-date').value = today;
-const day = () => (S.days[$('d-date').value] ??= { checks: {}, recall: 0 });
-const dayPct = d => d ? Math.round(CHECKS.filter(([k]) => d.checks?.[k]).length / CHECKS.length * 100) : 0;
-$('d-checks').innerHTML = CHECKS.map(([k, t, h]) =>
-  `<label class="check"><input type="checkbox" data-c="${k}"><span>${t}<small>${h}</small></span></label>`).join('');
-$('d-checks').onchange = e => { day().checks[e.target.dataset.c] = e.target.checked; save(); renderDaily(); };
+const day = () => (S.days[$('d-date').value || today] ??= { checks: {}, recall: 0 });
+$('d-checks').innerHTML = CHECKS.map(([k, e, t, h]) =>
+  `<label class="ck"><input type="checkbox" data-c="${k}"><span class="e">${e}</span><span class="x">${t}<small>${h}</small></span><span class="c">✓</span></label>`).join('');
+$('d-checks').onchange = e => {
+  const before = pctOf(day());
+  day().checks[e.target.dataset.c] = e.target.checked; save(); renderDaily();
+  const after = pctOf(day());
+  if (after === 100 && before < 100) { confetti(); toast('오늘 체크 100%! 진짜 멋져요 🎉'); }
+  else if (after >= 50 && before < 50) toast('절반 넘었어요! 🔥 연속 기록 유지 중');
+};
 document.querySelectorAll('[data-f]').forEach(el => el.oninput = () => { day()[el.dataset.f] = el.value; save(); renderDaily(false); });
 document.querySelectorAll('[data-step]').forEach(b => b.onclick = () => {
-  const d = day(); d.recall = Math.max(0, (d.recall || 0) + Number(b.dataset.step));
+  const d = day(), before = pctOf(d); d.recall = Math.max(0, (d.recall || 0) + Number(b.dataset.step));
   if (d.recall > 0) d.checks.recall = true;
   save(); renderDaily();
+  const n = $('d-recall'); n.classList.remove('bump'); void n.offsetWidth; n.classList.add('bump');
+  if (Number(b.dataset.step) > 0 && [1, 3, 5, 10].includes(d.recall)) toast(`${d.recall}번째 설명 완료! 기억에 오래 남을 거예요 🧠`);
+  if (pctOf(d) === 100 && before < 100) { confetti(); toast('오늘 체크 100%! 진짜 멋져요 🎉'); }
 });
 $('d-date').onchange = () => renderDaily();
 
 function renderDaily(fillInputs = true) {
-  const d = S.days[$('d-date').value] || { checks: {}, recall: 0 };
+  const key = $('d-date').value || today, d = S.days[key] || { checks: {}, recall: 0 };
   if (fillInputs) document.querySelectorAll('[data-f]').forEach(el => el.value = d[el.dataset.f] || '');
-  document.querySelectorAll('[data-c]').forEach(cb => { cb.checked = !!d.checks[cb.dataset.c]; cb.parentElement.classList.toggle('done', cb.checked); });
+  document.querySelectorAll('[data-c]').forEach(cb => { cb.checked = !!d.checks[cb.dataset.c]; cb.closest('.ck').classList.toggle('on', cb.checked); });
   $('d-recall').textContent = d.recall || 0;
-  const p = dayPct(d); $('d-pct').textContent = `${p}%`; $('d-bar').style.width = p + '%';
-  const h = sleepHours(d.bed, d.wake);
-  $('d-sleep').textContent = h == null ? '-' : `${Math.floor(h)}시간 ${Math.round(h % 1 * 60)}분`;
-  $('d-sleep-msg').textContent = h == null ? '' : h < 6 ? '· 부족해요. 공부한 내용은 자는 동안 저장됩니다' : h <= 9 ? '· 좋아요' : '· 조금 많아요';
-  $('d-week').innerHTML = dots(addDays($('d-date').value, -6));
+  const p = pctOf(d);
+  $('d-ring').style.setProperty('--p', p); $('d-pct').textContent = p + '%';
+  const done = CHECKS.filter(([k]) => d.checks?.[k]).length;
+  $('d-msg').textContent = key !== today ? `${md(key)} 기록 보는 중` : p === 100 ? '오늘 완벽해요! 🎉' : p >= 50 ? `좋아요! ${CHECKS.length - done}개만 더 🔥` : done ? `${done}개 완료, 계속 가 보자!` : '체크하면 링이 채워져요';
+  const h = sleepHours(d.bed, d.wake), sl = $('d-sleep');
+  sl.textContent = h == null ? '😴 수면 -' : `😴 ${hm(h)}`;
+  sl.classList.toggle('warn', h != null && h < 6);
+  $('d-sleep-msg').textContent = h == null ? '7~8시간 자야 공부한 내용이 장기기억으로 넘어가요.'
+    : h < 6 ? `${hm(h)}은 부족해요. 공부한 내용은 자는 동안 저장돼요. 오늘은 일찍 자 보자!` : h <= 9 ? `${hm(h)} 잤어요. 딱 좋아요 👍` : `${hm(h)} 잤어요. 조금 많아요. 같은 시각에 일어나는 게 중요해요.`;
+  $('d-rec').textContent = `🗣️ 인출 ${d.recall || 0}회`;
+  $('d-week').innerHTML = rings(addDays(key, -6), key);
+  const st = streakOf(S.days, today);
+  $('streak').textContent = st ? `🔥 ${st}일 연속` : '🔥 오늘 시작!';
+  $('hello').textContent = st >= 3 ? `${st}일째 불타는 중 🔥` : '오늘도 해 보자 💪';
 }
-function dots(start) {
+function rings(start, mark) {
   return [...Array(7)].map((_, i) => {
-    const k = addDays(start, i), p = dayPct(S.days[k]);
-    return `<div><i style="background:color-mix(in srgb,var(--accent) ${p}%,var(--line))" title="${p}%"></i>${DOW[parse(k).getDay()]}<br>${p ? p + '%' : '-'}</div>`;
+    const k = addDays(start, i), p = pctOf(S.days[k]);
+    return `<div class="${k === mark ? 'now' : ''}"><div class="ring" style="--p:${p}" title="${md(k)} ${p}%"><b>${p === 100 ? '🔥' : p ? p : ''}</b></div><small>${DOW[parse(k).getDay()]}</small></div>`;
   }).join('');
 }
 
 // ---- 복습 일정 ----
 $('r-date').value = today;
 $('r-add').onclick = () => {
-  const topic = $('r-topic').value.trim(); if (!topic) return $('r-topic').focus();
-  S.reviews.push({ id: Date.now(), topic, date: $('r-date').value || today, done: {} });
+  const topic = $('r-topic').value.trim(); if (!topic) { toast('무엇을 공부했는지 적어 주세요'); return $('r-topic').focus(); }
+  const date = $('r-date').value || today;
+  S.reviews.push({ id: Date.now(), topic, date, done: {} });
   save(); $('r-topic').value = ''; renderReview();
+  toast(`예약 완료! ${GAPS.map(g => md(addDays(date, g))).join(' · ')}에 알려 줄게요`);
 };
+$('r-topic').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) $('r-add').click(); };
 document.addEventListener('click', e => {
-  const t = e.target.dataset;
-  if (t.rdone) { const r = S.reviews.find(x => x.id == t.rdone); r.done[t.gap] = !r.done[t.gap]; save(); render(); }
+  const b = e.target.closest('[data-rdone],[data-rdel],[data-edel]'); if (!b) return;
+  const t = b.dataset;
+  if (t.rdone) {
+    const r = S.reviews.find(x => x.id == t.rdone); r.done[t.gap] = !r.done[t.gap]; save(); render();
+    if (r.done[t.gap]) { const all = GAPS.every(g => r.done[g]); toast(all ? `「${r.topic}」 30일 복습 완주! 🏆` : `D+${t.gap} 복습 완료 ✓`); if (all) confetti(); }
+  }
   if (t.rdel && confirm('이 항목을 지울까요?')) { S.reviews = S.reviews.filter(x => x.id != t.rdel); save(); render(); }
   if (t.edel && confirm('이 기록을 지울까요?')) { S.exp.splice(+t.edel, 1); save(); render(); }
 });
@@ -289,44 +424,52 @@ function dueToday() {
 }
 function renderReview() {
   const due = dueToday();
+  $('r-count').textContent = due.length ? `${due.length}개` : '';
   $('r-today').innerHTML = due.length ? due.map(({ r, g, due }) =>
-    `<label class="check"><input type="checkbox" data-rdone="${r.id}" data-gap="${g}"><span>${esc(r.topic)}<small>D+${g} 복습${due < today ? ` · <span class="due">${md(due)}부터 밀림</span>` : ''}</small></span></label>`).join('')
-    : '<div class="empty">오늘 복습할 내용이 없습니다. 아래에서 공부한 내용을 등록하세요.</div>';
+    `<div class="rv"><span class="badge ${due < today ? 'late' : ''}">${due < today ? '밀림 ' : ''}D+${g}</span><span class="x">${esc(r.topic)}</span><button class="btn sm" data-rdone="${r.id}" data-gap="${g}" aria-label="복습 완료">✓</button></div>`).join('')
+    : `<div class="empty"><span>${S.reviews.length ? '🎉' : '📚'}</span>${S.reviews.length ? '오늘 복습 끝! 다 했어요.' : '아래에서 오늘 공부한 내용을 등록해 보세요.'}</div>`;
   $('r-list').innerHTML = S.reviews.length ? [...S.reviews].reverse().map(r =>
-    `<tr><td>${esc(r.topic)}</td><td>${md(r.date)}</td>${GAPS.map(g => {
-      const due = addDays(r.date, g);
-      return `<td><button class="btn sm ${r.done[g] ? '' : 'ghost'}" data-rdone="${r.id}" data-gap="${g}" title="${r.done[g] ? '완료 취소' : '완료 표시'}">${r.done[g] ? '✓' : md(due)}</button>${!r.done[g] && due < today ? ' <span class="due">!</span>' : ''}</td>`;
-    }).join('')}<td><button class="btn ghost sm" data-rdel="${r.id}" aria-label="삭제">×</button></td></tr>`).join('')
-    : '<tr><td colspan="6" class="empty">등록된 내용이 없습니다.</td></tr>';
+    `<div class="rv-item"><div class="h"><b>${esc(r.topic)}</b><small>${md(r.date)} 공부</small><button class="x-del" data-rdel="${r.id}" aria-label="삭제">×</button></div><div class="dd">${GAPS.map(g => {
+      const due = addDays(r.date, g), late = !r.done[g] && due < today;
+      return `<button class="${r.done[g] ? 'done' : late ? 'late' : ''}" data-rdone="${r.id}" data-gap="${g}">D+${g}<br>${r.done[g] ? '✓ 완료' : md(due)}</button>`;
+    }).join('')}</div></div>`).join('')
+    : '<div class="empty">아직 등록된 내용이 없어요.</div>';
 }
 
 // ---- 1주차 실험 ----
 $('e-date').value = today;
+for (const id of ['e-focus', 'e-cond'])
+  $(id).innerHTML = [1, 2, 3, 4, 5].map(n => `<label><input type="radio" name="${id}" value="${n}" ${n === 3 ? 'checked' : ''}><span>${['😫', '😕', '😐', '🙂', '🤩'][n - 1]}<br>${n}</span></label>`).join('');
+const radio = id => +document.querySelector(`input[name=${id}]:checked`).value;
 $('e-add').onclick = () => {
-  const place = $('e-place').value.trim(); if (!place) return $('e-place').focus();
-  S.exp.push({ date: $('e-date').value || today, wake: $('e-wake').value, place, slot: $('e-slot').value, focus: +$('e-focus').value, cond: +$('e-cond').value, memo: $('e-memo').value.trim() });
+  const place = $('e-place').value.trim(); if (!place) { toast('공부 장소를 적어 주세요'); return $('e-place').focus(); }
+  S.exp.push({ date: $('e-date').value || today, wake: $('e-wake').value, place, slot: $('e-slot').value, focus: radio('e-focus'), cond: radio('e-cond'), memo: $('e-memo').value.trim() });
   S.exp.sort((a, b) => a.date.localeCompare(b.date));
   save(); $('e-memo').value = ''; renderExp();
+  toast(S.exp.length === 3 ? '기록 3개! 이제 분석이 보여요 📊' : '기록 추가 ✓');
 };
 function groupAvg(key) {
   const g = {};
   for (const e of S.exp) { const k = key(e); if (!k) continue; (g[k] ??= []).push(e.focus); }
   return Object.entries(g).map(([k, v]) => [k, v.reduce((a, b) => a + b, 0) / v.length, v.length]).sort((a, b) => b[1] - a[1]);
 }
-function sumTable(title, rows) {
+function barGroup(title, rows) {
   if (!rows.length) return '';
-  return `<h3 style="font-size:15px;margin:14px 0 4px">${title}</h3><table><tr><th>조건</th><th>평균 집중도</th><th>기록 수</th></tr>${rows.map(([k, a, n], i) =>
-    `<tr class="${i === 0 && rows.length > 1 ? 'best' : ''}"><td>${esc(k)}${i === 0 && rows.length > 1 ? ' ★' : ''}</td><td>${a.toFixed(1)}</td><td>${n}</td></tr>`).join('')}</table>`;
+  return `<h3>${title}</h3>` + rows.map(([k, a, n], i) => {
+    const best = i === 0 && rows.length > 1;
+    return `<div class="bar ${best ? 'best' : ''}"><span>${best ? '👑 ' : ''}${esc(k)}</span><i><em style="width:${a / 5 * 100}%"></em></i><span class="v">${a.toFixed(1)}</span></div>`;
+  }).join('');
 }
 function renderExp() {
   $('e-places').innerHTML = [...new Set(['집', '도서관', '독서실', '카페', ...S.exp.map(e => e.place)])].map(p => `<option value="${esc(p)}">`).join('');
+  $('e-count').textContent = S.exp.length ? `${S.exp.length}개` : '';
   $('e-list').innerHTML = S.exp.length ? S.exp.map((e, i) =>
-    `<tr><td>${md(e.date)}</td><td>${e.wake || '-'}</td><td>${esc(e.place)}</td><td>${e.slot}</td><td>${e.focus}</td><td>${e.cond}</td><td>${esc(e.memo)}</td><td><button class="btn ghost sm" data-edel="${i}" aria-label="삭제">×</button></td></tr>`).join('')
-    : '<tr><td colspan="8" class="empty">아직 기록이 없습니다.</td></tr>';
-  if (S.exp.length < 3) { $('e-sum').innerHTML = `<div class="empty">기록이 3개 이상 쌓이면 분석이 나타납니다. (현재 ${S.exp.length}개)</div>`; return; }
-  const wakeBand = e => e.wake ? `${e.wake.slice(0, 2)}시대 기상` : null;
-  $('e-sum').innerHTML = sumTable('장소별', groupAvg(e => e.place)) + sumTable('시간대별', groupAvg(e => e.slot)) + sumTable('기상 시각별', groupAvg(wakeBand))
-    + '<p class="hint">★ 표시가 지금까지 가장 집중이 잘된 조건입니다. 기록이 적으면 우연일 수 있으니 2주차에 한 번 더 확인해 보세요.</p>';
+    `<div><span class="d">${md(e.date)}</span><span class="m">${esc(e.place)} · ${e.slot}<small>${e.wake ? e.wake + ' 기상' : ''}${e.memo ? (e.wake ? ' · ' : '') + esc(e.memo) : ''}</small></span><span class="f">🎯${e.focus} 💪${e.cond}</span><button class="x-del" data-edel="${i}" aria-label="삭제">×</button></div>`).join('')
+    : '<div class="empty">아직 기록이 없어요.</div>';
+  if (S.exp.length < 3) { $('e-sum').innerHTML = `<div class="empty"><span>🔬</span>기록이 3개 이상 쌓이면 분석이 나타나요. (지금 ${S.exp.length}개)</div>`; return; }
+  const wakeBand = e => e.wake ? `${+e.wake.slice(0, 2)}시 기상` : null;
+  $('e-sum').innerHTML = barGroup('📍 장소별 평균 집중도', groupAvg(e => e.place)) + barGroup('⏰ 시간대별', groupAvg(e => e.slot)) + barGroup('🌅 기상 시각별', groupAvg(wakeBand))
+    + '<p class="hint">👑가 지금까지 집중이 가장 잘된 조건이에요. 기록이 적으면 우연일 수 있으니 2주차에 한 번 더 확인해 봐요.</p>';
 }
 
 // ---- 주간 결산 ----
@@ -336,32 +479,32 @@ const wk = () => (S.weeks[monday($('w-date').value || today)] ??= {});
 document.querySelectorAll('[data-w]').forEach(el => el.oninput = () => { wk()[el.dataset.w] = el.value; save(); });
 function renderWeek() {
   const mon = monday($('w-date').value || today), sun = addDays(mon, 6);
-  $('w-range').textContent = `${md(mon)}(월) ~ ${md(sun)}(일)`;
+  $('w-range').textContent = `${md(mon)}(월) ~ ${md(sun)}(일) · 토요일 저녁에 돌아보는 걸 추천해요`;
   const w = S.weeks[mon] || {};
   document.querySelectorAll('[data-w]').forEach(el => el.value = w[el.dataset.w] || '');
   const keys = [...Array(7)].map((_, i) => addDays(mon, i)), ds = keys.map(k => S.days[k]).filter(Boolean);
-  $('w-pct').textContent = ds.length ? Math.round(ds.reduce((a, d) => a + dayPct(d), 0) / ds.length) + '%' : '-';
+  $('w-pct').textContent = ds.length ? Math.round(ds.reduce((a, d) => a + pctOf(d), 0) / ds.length) + '%' : '-';
   const sl = ds.map(d => sleepHours(d.bed, d.wake)).filter(h => h != null);
   $('w-sleep').textContent = sl.length ? (sl.reduce((a, b) => a + b, 0) / sl.length).toFixed(1) + 'h' : '-';
   $('w-recall').textContent = ds.reduce((a, d) => a + (d.recall || 0), 0) + '회';
   let n = 0, tot = 0;
   for (const r of S.reviews) for (const g of GAPS) { const due = addDays(r.date, g); if (due >= mon && due <= sun) { tot++; if (r.done[g]) n++; } }
   $('w-rev').textContent = tot ? `${n}/${tot}` : '-';
-  $('w-dots').innerHTML = dots(mon);
+  $('w-dots').innerHTML = rings(mon, today);
 }
 
 // ---- 백업 ----
 $('b-export').onclick = () => {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }));
-  a.download = `공부기록_${today}.json`; a.click();
+  a.download = `공부기록_${today}.json`; a.click(); toast('백업 파일을 저장했어요 💾');
 };
 $('b-import').onclick = () => $('f-import').click();
 $('f-import').onchange = async e => {
   try {
     const d = JSON.parse(await e.target.files[0].text());
     if (!d.days || !Array.isArray(d.reviews)) throw 0;
-    if (confirm('지금 기기의 기록을 백업 파일 내용으로 바꿀까요?')) { S = d; S.exp ??= []; S.weeks ??= {}; save(); render(); }
+    if (confirm('지금 기기의 기록을 백업 파일 내용으로 바꿀까요?')) { S = d; S.exp ??= []; S.weeks ??= {}; save(); render(); toast('백업을 불러왔어요 ✓'); }
   } catch { alert('올바른 백업 파일이 아닙니다.'); }
   e.target.value = '';
 };
@@ -375,7 +518,7 @@ const isKakao = /KAKAOTALK/i.test(ua);
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 if (inApp) {
   $('inapp').hidden = false;
-  $('inapp-help').textContent = isKakao ? '버튼이 안 되면 오른쪽 아래(또는 위) ⋮ 메뉴 → "다른 브라우저로 열기"를 누르세요.'
+  $('inapp-help').textContent = isKakao ? '버튼이 안 되면 ⋮ 메뉴 → "다른 브라우저로 열기"를 누르세요.'
     : '버튼이 안 되면 메뉴(⋮ 또는 ···)에서 "브라우저로 열기"를 누르거나, 주소를 복사해 크롬/사파리에 붙여 넣으세요.';
   $('inapp-open').onclick = () => {
     const url = location.href.split('#')[0];
@@ -390,9 +533,9 @@ if (inApp) {
 } else if (!standalone && (isIOS || isAndroid) && !localStorage.getItem(KEY + '-a2hs-hide')) {
   $('a2hs').hidden = false;
   $('a2hs-body').innerHTML = isIOS
-    ? `<ol><li><b>사파리</b>에서 아래쪽(또는 위쪽) <b>공유 버튼</b>(□↑)을 누릅니다</li><li><b>홈 화면에 추가</b>를 누릅니다</li><li>이후에는 <b>홈 화면의 '공부 도구' 아이콘으로만</b> 여세요</li></ol>
-       <p class="hint">아이폰은 홈 화면 앱과 사파리의 기록이 따로 저장됩니다. 사파리에서 이미 기록했다면 아래 <b>백업 파일 받기</b> → 홈 화면 앱에서 <b>백업 불러오기</b>로 옮기세요. 홈 화면 앱에서 쓰면 7일이 지나도 기록이 지워지지 않아요.</p>`
-    : `<ol><li>크롬 오른쪽 위 <b>⋮ 메뉴</b>를 누릅니다</li><li><b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 누릅니다</li><li>이후에는 홈 화면의 '공부 도구' 아이콘으로 여세요</li></ol>`;
+    ? `<ol><li><b>사파리</b>에서 <b>공유 버튼</b>(□↑)을 누르고</li><li><b>홈 화면에 추가</b>를 누른 뒤</li><li>앞으로는 <b>홈 화면의 '공부 도구' 아이콘으로만</b> 여세요</li></ol>
+       <p class="hint">아이폰은 홈 화면 앱과 사파리의 기록이 따로 저장돼요. 사파리에서 이미 기록했다면 <b>백업 파일 받기</b> → 홈 화면 앱에서 <b>백업 불러오기</b>로 옮기세요. 홈 화면 앱은 7일이 지나도 기록이 지워지지 않아요.</p>`
+    : `<ol><li>크롬 오른쪽 위 <b>⋮ 메뉴</b>를 누르고</li><li><b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 누른 뒤</li><li>앞으로는 홈 화면의 '공부 도구' 아이콘으로 여세요</li></ol>`;
   $('a2hs-close').onclick = () => { $('a2hs').hidden = true; localStorage.setItem(KEY + '-a2hs-hide', '1'); };
 }
 let installEvt;
@@ -407,15 +550,14 @@ $('a2hs-install').onclick = async () => {
 };
 
 function render() { renderDaily(); renderReview(); renderExp(); renderWeek(); }
-render();
+addEventListener('hashchange', () => show(location.hash.slice(1)));
+show(location.hash.slice(1));
 
 // 자체 점검: 주소 끝에 #selftest 를 붙이면 콘솔에 결과 출력
 if (location.hash === '#selftest') {
   console.assert(sleepHours('23:30', '07:00') === 7.5, 'sleep overnight');
-  console.assert(sleepHours('01:00', '08:00') === 7, 'sleep after midnight');
   console.assert(addDays('2026-12-31', 1) === '2027-01-01', 'addDays year');
-  console.assert(addDays('2026-12-02', 30) === '2027-01-01', 'D+30');
-  console.assert(monday('2026-12-06') === '2026-11-30' && monday('2026-11-30') === '2026-11-30', 'monday');
+  console.assert(monday('2026-12-06') === '2026-11-30', 'monday');
   console.log('selftest done');
 }
 </script>

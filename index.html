@@ -1,58 +1,106 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>뇌과학으로 설계하는 방학 공부</title>
 <meta name="description" content="고등학생을 위한 방학 학습 습관 형성 방안과 성적 향상 공부법 제언">
+<meta name="theme-color" content="#7c3aed">
+<meta property="og:title" content="뇌과학으로 설계하는 방학 공부">
+<meta property="og:description" content="고등학생을 위한 방학 공부 습관 · 성적 향상 공부법 가이드">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5b6470;--line:#e6e2d9;--accent:#2f6f5e;--accent-bg:#e8f2ee;--card:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#16181b;--fg:#e7e9ec;--muted:#9aa3ad;--line:#2c3036;--accent:#7cc4ad;--accent-bg:#1e2a26;--card:#1d2024}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.75 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
-main{max-width:820px;margin:0 auto;padding:24px 20px 80px}
-.hero{padding:48px 0 24px;border-bottom:1px solid var(--line);margin-bottom:24px}
-.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.04em;margin:0}
-.hero h1{font-size:clamp(28px,5vw,40px);line-height:1.3;margin:8px 0}
-.sub{color:var(--muted);font-size:19px;margin:0}
-h2{font-size:26px;margin:56px 0 12px;padding-top:12px;border-top:3px solid var(--accent)}
-h3{font-size:20px;margin:32px 0 8px}
-a{color:var(--accent)}
-a.src{font-size:.82em;font-variant-numeric:tabular-nums;text-decoration:none;background:var(--accent-bg);padding:1px 5px;border-radius:4px;white-space:nowrap}
-a.src:hover{text-decoration:underline}
-blockquote{margin:20px 0;padding:12px 18px;background:var(--accent-bg);border-left:4px solid var(--accent);border-radius:0 8px 8px 0}
+:root{--bg:#f6f5fb;--fg:#17161d;--muted:#6b6a78;--line:#e7e5f0;--card:#fff;--soft:#f1eefc;
+--v:#7c3aed;--p:#ec4899;--o:#f97316;--grad:linear-gradient(135deg,#7c3aed,#ec4899 55%,#f97316);--shadow:0 6px 24px rgba(60,30,120,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0d13;--fg:#efedf5;--muted:#a19fb2;--line:#2a2835;--card:#18171f;--soft:#221d33;--v:#a78bfa;--p:#f472b6;--shadow:none}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.75 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--grad);width:0;z-index:20}
+.hero{background:var(--grad);color:#fff;padding:56px 20px 72px;text-align:center}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.2);padding:4px 14px;border-radius:99px;font-size:14px;font-weight:600}
+.hero h1{font-size:clamp(30px,7.5vw,48px);line-height:1.25;margin:14px 0 10px;letter-spacing:-.02em}
+.hero p{margin:0 auto;max-width:520px;opacity:.92;font-size:17px}
+.hero .go{display:inline-flex;align-items:center;gap:8px;margin-top:24px;background:#fff;color:#17161d;font-weight:800;padding:14px 26px;border-radius:99px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.chips{position:sticky;top:0;z-index:10;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);scrollbar-width:none;border-bottom:1px solid var(--line)}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;padding:7px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--fg);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.chips a.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+main{max-width:780px;margin:0 auto;padding:16px 14px 80px;position:relative}
+.intro{background:var(--card);border-radius:20px;padding:6px 20px;box-shadow:var(--shadow)}
+.sec{background:var(--card);border-radius:22px;padding:22px 20px 18px;margin:16px 0;box-shadow:var(--shadow)}
+.sec h2{display:flex;gap:12px;align-items:center;font-size:23px;line-height:1.35;margin:0 0 12px;letter-spacing:-.01em}
+.sec h2 .n{flex:none;width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:24px}
+.sec h2 small{display:block;font-size:12px;letter-spacing:.12em;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h3{font-size:18.5px;margin:30px 0 8px;padding-left:12px;border-left:4px solid var(--p);line-height:1.45}
+p{margin:10px 0}
+a{color:var(--v)}
+strong{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--p) 22%,transparent) 0)}
+a.src{display:inline-block;font-size:12px;font-weight:700;line-height:1.4;text-decoration:none;color:#fff;background:#ff0033;padding:2px 7px;border-radius:6px;white-space:nowrap;vertical-align:1px;margin:1px 0}
+blockquote{margin:16px 0;padding:12px 16px;background:var(--soft);border-radius:14px;border:0}
 blockquote p{margin:4px 0}
-.tw{overflow-x:auto;margin:16px 0}
-table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
-th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
-th{background:var(--accent-bg)}
-pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;font:14px/1.7 ui-monospace,Consolas,"D2Coding",monospace}
-code{font-family:ui-monospace,Consolas,monospace}
-hr{border:0;border-top:1px solid var(--line);margin:40px 0}
-nav.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin-bottom:8px}
-nav.toc b{display:block;margin-bottom:4px}
-nav.toc ol{margin:0;padding-left:20px}
-.sources ol{font-size:14px;padding-left:20px}
-.sources a{text-decoration:none;color:var(--fg)}
-.sources a:hover{color:var(--accent)}
-a.cta{display:block;text-align:center;font-weight:700;background:var(--accent);color:#fff;text-decoration:none;padding:14px;border-radius:10px;margin:8px 0 12px}
-footer{color:var(--muted);font-size:13px;margin-top:48px}
-.print{float:right;margin-top:8px;font:inherit;font-size:14px;padding:6px 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
-@media print{.print,nav.toc{display:none}body{background:#fff;color:#000;font-size:12pt}h2{break-after:avoid}table,pre{break-inside:avoid}a.src{background:none;color:#000}}
+ul,ol{padding-left:22px}li{margin:4px 0}
+.tw{margin:14px 0;overflow-x:auto}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:10px 12px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{background:var(--soft);font-size:14px}
+pre{background:var(--soft);border-radius:14px;padding:14px 16px;white-space:pre-wrap;font:14.5px/1.8 "Pretendard Variable",Pretendard,system-ui,sans-serif;margin:14px 0}
+code{font:inherit}
+hr{display:none}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tiles a{display:block;padding:16px;border-radius:18px;background:var(--soft);color:var(--fg);text-decoration:none;transition:transform .15s}
+.tiles a:hover{transform:translateY(-2px)}
+.tiles span{font-size:28px;display:block}.tiles b{display:block;font-size:17px;margin-top:4px}.tiles small{color:var(--muted);font-size:13px;line-height:1.5;display:block}
+#s8 ol{list-style:none;padding:0;counter-reset:k;display:grid;gap:8px}
+#s8 li{counter-increment:k;display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:12px 14px;margin:0}
+#s8 li::before{content:counter(k);flex:none;width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+details{background:var(--card);border-radius:20px;padding:16px 20px;box-shadow:var(--shadow);margin-top:16px}
+summary{font-weight:800;cursor:pointer}
+details ol{font-size:14px;padding-left:20px}details a{color:var(--fg);text-decoration:none}details a:hover{color:var(--v)}
+footer{color:var(--muted);font-size:13px;margin:24px 4px;line-height:1.6}
+.fab{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:15}
+.fab a,.fab button{width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;font-size:20px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer}
+.fab .tool{background:var(--grad);color:#fff}.fab .top{background:var(--card);color:var(--fg)}
+@media (max-width:640px){
+ body{font-size:16px}
+ .sec{padding:20px 16px 14px;border-radius:20px}.sec h2{font-size:20px}.sec h2 .n{width:42px;height:42px;font-size:21px}
+ .tw{overflow:visible}
+ table,thead,tbody,tr,td{display:block;border:0}
+ table{border:0;border-radius:0}
+ thead{display:none}
+ tr{background:var(--soft);border-radius:14px;padding:10px 14px;margin:8px 0}
+ td{padding:3px 0;border:0}
+ td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:var(--muted)}
+ td:first-child{font-weight:800;font-size:16.5px}
+ td:first-child::before,td[data-label="#"]+td::before{display:none}
+ td[data-label="#"],td[data-label="#"]+td{display:inline-block}
+ td[data-label="#"]{margin-right:6px;color:var(--p)}
+ .tiles{grid-template-columns:1fr 1fr}
+}
+@media print{.chips,.fab,#prog,.hero .go{display:none}.hero{background:none;color:#000;padding:0}main{margin:0}.sec,.intro{box-shadow:none;border:1px solid #ddd;break-inside:auto}body{background:#fff}a.src{background:none;color:#000;border:1px solid #999}}
 </style></head>
-<body><main>
-<header class="hero"><p class="eyebrow">고등학생 방학 학습 가이드</p><h1>뇌과학으로 설계하는 방학 공부</h1><p class="sub">고등학생을 위한 방학 학습 습관 형성 방안과 성적 향상 공부법 제언</p></header><a class="cta" href="tools.html">✍️ 실행 도구 바로 써 보기 (체크리스트 · 복습 일정 · 실험 기록 · 주간 결산)</a><button class="print" onclick="print()">인쇄 / PDF</button><nav class="toc"><b>목차</b><ol><li><a href="#0">0. 먼저 알아 둘 것: 정답 루틴은 없다</a></li><li><a href="#1-7">1. 뇌는 이렇게 배운다: 핵심 원리 7가지</a></li><li><a href="#2">2. 방학 학습 습관 형성 방안</a></li><li><a href="#3">3. 성적 향상 공부법 제언</a></li><li><a href="#4_1">4. 컨디션 관리</a></li><li><a href="#5_1">5. 동기와 미루기 처방</a></li><li><a href="#6_1">6. 실행 도구</a></li><li><a href="#7_1">7. 교사와 학부모께</a></li><li><a href="#8">8. 한 장 요약</a></li></ol></nav>
-<blockquote>
-<p><strong>읽는 사람</strong>: 고등학생, 그리고 학생을 돕는 교사와 학부모
-<strong>근거</strong>: 유튜브 채널 「장동선의 궁금한 뇌」 영상 25편의 자막 내용
-괄호 안의 숫자(예: <code><a class="src" href="https://www.youtube.com/watch?v=m0_hsEns5Ac" title="인간의 기억에 관한 아주 신비로운 뇌과학적인 비밀들 | 기억력과 학습효과 높이는 법" target="_blank" rel="noopener">20240404</a></code>)는 근거가 된 영상입니다. 숫자를 누르면 해당 영상으로 이동하며, 전체 목록은 맨 아래 출처에 있습니다. 영상에 근거가 없는 내용은 <strong>(일반 권장)</strong>으로 따로 표시했습니다.</p>
+<body><div id="prog"></div>
+<header class="hero">
+<span class="tag">🧠 고등학생 방학 공부 가이드</span>
+<h1>뇌과학으로 설계하는<br>방학 공부</h1>
+<p>습관은 의지가 아니라 환경으로 만든다. 뇌과학 영상 25편에서 뽑은 방학 공부법.</p>
+<a class="go" href="tools.html">✍️ 실행 도구 바로 써 보기 →</a>
+</header>
+<nav class="chips"><a href="#s0">💡 먼저 알아 둘 것</a><a href="#s1">🧠 뇌는 이렇게 배운다</a><a href="#s2">🏠 방학 학습 습관 형성 방안</a><a href="#s3">📈 성적 향상 공부법 제언</a><a href="#s4">😴 컨디션 관리</a><a href="#s5">🔥 동기와 미루기 처방</a><a href="#s6">✍️ 실행 도구</a><a href="#s7">👩‍🏫 교사와 학부모께</a><a href="#s8">📌 한 장 요약</a></nav>
+<main>
+<div class="intro"><blockquote>
+<p><strong>읽는 사람</strong>: 고등학생, 그리고 학생을 돕는 교사와 학부모<br />
+<strong>근거</strong>: 유튜브 채널 「장동선의 궁금한 뇌」 영상 25편<br />
+빨간 ▶ 버튼은 근거가 된 영상이에요. 누르면 유튜브로 이동하고, 전체 목록은 맨 아래에 있어요. 영상에 근거가 없는 내용은 <strong>(일반 권장)</strong>으로 따로 표시했습니다.</p>
 </blockquote>
 <hr />
-<h2 id="0">0. 먼저 알아 둘 것: 정답 루틴은 없다</h2>
-<p>"아침 7~9시가 뇌의 골든타임"처럼 인터넷에 떠도는 <strong>'뇌과학 기반 최적 시간표'에는 근거가 없습니다.</strong> 뇌는 사람마다 많이 다르기 때문에, 모두에게 맞는 루틴은 존재하지 않습니다. (<a class="src" href="https://www.youtube.com/watch?v=QueORDGQlG8" title="2명의 뇌과학자가 말하는 최고의 하루를 만드는 법? | 서울대 뇌인지학과 이인아 교수" target="_blank" rel="noopener">20260108</a>)</p>
+</div>
+<section class="sec" id="s0"><h2><span class="n">💡</span><span><small>PART 0</small>먼저 알아 둘 것: 정답 루틴은 없다</span></h2>
+<p>"아침 7~9시가 뇌의 골든타임"처럼 인터넷에 떠도는 <strong>'뇌과학 기반 최적 시간표'에는 근거가 없습니다.</strong> 뇌는 사람마다 많이 다르기 때문에, 모두에게 맞는 루틴은 존재하지 않습니다. (<a class="src" href="https://www.youtube.com/watch?v=QueORDGQlG8" title="2명의 뇌과학자가 말하는 최고의 하루를 만드는 법? | 서울대 뇌인지학과 이인아 교수" target="_blank" rel="noopener">▶ 260108</a>)</p>
 <p>그래서 이 문서는 시간표를 정해 주지 않습니다. 대신 <strong>방학 동안 나에게 맞는 공부법을 찾는 실험 계획</strong>을 제안합니다. 아래 내용은 출발점일 뿐이니, 직접 해 보고 기록해서 고쳐 나가세요.</p>
 <blockquote>
-<p>공부를 잘하는 학생은 <strong>자기가 언제, 어디서 공부가 잘되고 안되는지 압니다.</strong> (<a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">20261126</a>)</p>
+<p>공부를 잘하는 학생은 <strong>자기가 언제, 어디서 공부가 잘되고 안되는지 압니다.</strong> (<a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">▶ 261126</a>)</p>
 </blockquote>
 <hr />
-<h2 id="1-7">1. 뇌는 이렇게 배운다: 핵심 원리 7가지</h2>
+</section><section class="sec" id="s1"><h2><span class="n">🧠</span><span><small>PART 1</small>뇌는 이렇게 배운다: 핵심 원리 7가지</span></h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -64,53 +112,53 @@ footer{color:var(--muted);font-size:13px;margin-top:48px}
 </thead>
 <tbody>
 <tr>
-<td>①</td>
-<td><strong>읽기보다 꺼내기</strong></td>
-<td>여러 번 다시 읽는 것보다 책을 덮고 설명해 보는 것이 기억에 훨씬 오래 남는다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">20261126</a>, <a class="src" href="https://www.youtube.com/watch?v=9uos2eMwUbg" title="일단 시작하고 행동해야 뇌가 바뀝니다 | 행동의 뇌과학" target="_blank" rel="noopener">20250410</a></td>
+<td data-label="#">①</td>
+<td data-label="원리"><strong>읽기보다 꺼내기</strong></td>
+<td data-label="한 줄 요약">여러 번 다시 읽는 것보다 책을 덮고 설명해 보는 것이 기억에 훨씬 오래 남는다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">▶ 261126</a> <a class="src" href="https://www.youtube.com/watch?v=9uos2eMwUbg" title="일단 시작하고 행동해야 뇌가 바뀝니다 | 행동의 뇌과학" target="_blank" rel="noopener">▶ 250410</a></td>
 </tr>
 <tr>
-<td>②</td>
-<td><strong>잠은 공부의 일부</strong></td>
-<td>공부한 내용은 자는 동안 장기기억으로 넘어간다. 잠을 줄이면 공부한 것이 날아간다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=oGc9VmylgM0" title="뇌과학자가 추천하는 최적의 수면 습관 | 수면과 근육량, 수면과 운동, 수면과 남성호르몬" target="_blank" rel="noopener">20240723</a>, <a class="src" href="https://www.youtube.com/watch?v=pCvxutpn8g8" title="아침형 인간 강요하는 사회, ‘미라클 모닝’보다 중요한 것 [수면의 뇌과학]" target="_blank" rel="noopener">20230918</a></td>
+<td data-label="#">②</td>
+<td data-label="원리"><strong>잠은 공부의 일부</strong></td>
+<td data-label="한 줄 요약">공부한 내용은 자는 동안 장기기억으로 넘어간다. 잠을 줄이면 공부한 것이 날아간다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=oGc9VmylgM0" title="뇌과학자가 추천하는 최적의 수면 습관 | 수면과 근육량, 수면과 운동, 수면과 남성호르몬" target="_blank" rel="noopener">▶ 240723</a> <a class="src" href="https://www.youtube.com/watch?v=pCvxutpn8g8" title="아침형 인간 강요하는 사회, ‘미라클 모닝’보다 중요한 것 [수면의 뇌과학]" target="_blank" rel="noopener">▶ 230918</a></td>
 </tr>
 <tr>
-<td>③</td>
-<td><strong>간격을 두고 다시 떠올리기</strong></td>
-<td>몇 분 뒤, 하루 뒤, 일주일 뒤, 한 달 뒤에 다시 떠올리면 기억이 굳어진다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=KXd1tNIWuAI" title="실천할 수 밖에 없는 목표 설정과 실행법 | 목표 달성의 뇌과학" target="_blank" rel="noopener">20250106</a></td>
+<td data-label="#">③</td>
+<td data-label="원리"><strong>간격을 두고 다시 떠올리기</strong></td>
+<td data-label="한 줄 요약">몇 분 뒤, 하루 뒤, 일주일 뒤, 한 달 뒤에 다시 떠올리면 기억이 굳어진다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=KXd1tNIWuAI" title="실천할 수 밖에 없는 목표 설정과 실행법 | 목표 달성의 뇌과학" target="_blank" rel="noopener">▶ 250106</a></td>
 </tr>
 <tr>
-<td>④</td>
-<td><strong>집중은 '끄는' 능력</strong></td>
-<td>집중력을 쥐어짜기보다 방해되는 것을 치우는 편이 효과적이다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=bElYZLxhYpg" title="열심히 하는데 일은 왜 못할까? 뇌과학자가 알려주는 진짜 집중력 높이는 법" target="_blank" rel="noopener">20261112</a>, <a class="src" href="https://www.youtube.com/watch?v=l1k2banVxBM" title="인생이 바뀌는 환경을 셋업하는 뇌과학적 방법" target="_blank" rel="noopener">20251230</a></td>
+<td data-label="#">④</td>
+<td data-label="원리"><strong>집중은 '끄는' 능력</strong></td>
+<td data-label="한 줄 요약">집중력을 쥐어짜기보다 방해되는 것을 치우는 편이 효과적이다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=bElYZLxhYpg" title="열심히 하는데 일은 왜 못할까? 뇌과학자가 알려주는 진짜 집중력 높이는 법" target="_blank" rel="noopener">▶ 261112</a> <a class="src" href="https://www.youtube.com/watch?v=l1k2banVxBM" title="인생이 바뀌는 환경을 셋업하는 뇌과학적 방법" target="_blank" rel="noopener">▶ 251230</a></td>
 </tr>
 <tr>
-<td>⑤</td>
-<td><strong>습관에는 '언제·어디서'가 필요</strong></td>
-<td>"이 시간, 이 자리에서는 이것을 한다"를 정해야 반복이 습관이 된다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">20261126</a></td>
+<td data-label="#">⑤</td>
+<td data-label="원리"><strong>습관에는 '언제·어디서'가 필요</strong></td>
+<td data-label="한 줄 요약">"이 시간, 이 자리에서는 이것을 한다"를 정해야 반복이 습관이 된다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">▶ 261126</a></td>
 </tr>
 <tr>
-<td>⑥</td>
-<td><strong>의욕은 행동 뒤에 온다</strong></td>
-<td>기다리지 말고 일단 시작한다. 시작하면 뇌가 의욕을 만든다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=9uos2eMwUbg" title="일단 시작하고 행동해야 뇌가 바뀝니다 | 행동의 뇌과학" target="_blank" rel="noopener">20250410</a></td>
+<td data-label="#">⑥</td>
+<td data-label="원리"><strong>의욕은 행동 뒤에 온다</strong></td>
+<td data-label="한 줄 요약">기다리지 말고 일단 시작한다. 시작하면 뇌가 의욕을 만든다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=9uos2eMwUbg" title="일단 시작하고 행동해야 뇌가 바뀝니다 | 행동의 뇌과학" target="_blank" rel="noopener">▶ 250410</a></td>
 </tr>
 <tr>
-<td>⑦</td>
-<td><strong>운동하면 배울 준비가 된다</strong></td>
-<td>운동 직후가 새로운 것을 배우기 좋은 때다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=4PorxdP_ylU" title="뇌과학자가 추천하는 최적의 운동-학습 루틴 | 1분 운동법, 아침 운동 vs 저녁 운동, 운동과 집중력&amp;학습 능력" target="_blank" rel="noopener">20240118</a></td>
+<td data-label="#">⑦</td>
+<td data-label="원리"><strong>운동하면 배울 준비가 된다</strong></td>
+<td data-label="한 줄 요약">운동 직후가 새로운 것을 배우기 좋은 때다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=4PorxdP_ylU" title="뇌과학자가 추천하는 최적의 운동-학습 루틴 | 1분 운동법, 아침 운동 vs 저녁 운동, 운동과 집중력&amp;학습 능력" target="_blank" rel="noopener">▶ 240118</a></td>
 </tr>
 </tbody>
 </table></div>
 <hr />
-<h2 id="2">2. 방학 학습 습관 형성 방안</h2>
-<h3 id="2-1">2-1. 방학 첫날: 내 공부 환경 만들기</h3>
-<p>습관은 의지가 아니라 <strong>환경</strong>으로 만듭니다. 뇌는 내가 나에게 내리는 명령보다 주변 환경이 바뀌는 데 더 빠르게 반응합니다. (<a class="src" href="https://www.youtube.com/watch?v=l1k2banVxBM" title="인생이 바뀌는 환경을 셋업하는 뇌과학적 방법" target="_blank" rel="noopener">20251230</a>)</p>
+</section><section class="sec" id="s2"><h2><span class="n">🏠</span><span><small>PART 2</small>방학 학습 습관 형성 방안</span></h2>
+<h3>2-1. 방학 첫날: 내 공부 환경 만들기</h3>
+<p>습관은 의지가 아니라 <strong>환경</strong>으로 만듭니다. 뇌는 내가 나에게 내리는 명령보다 주변 환경이 바뀌는 데 더 빠르게 반응합니다. (<a class="src" href="https://www.youtube.com/watch?v=l1k2banVxBM" title="인생이 바뀌는 환경을 셋업하는 뇌과학적 방법" target="_blank" rel="noopener">▶ 251230</a>)</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -121,52 +169,52 @@ footer{color:var(--muted);font-size:13px;margin-top:48px}
 </thead>
 <tbody>
 <tr>
-<td><strong>공부 자리 정하기</strong></td>
-<td>공부만 하는 자리를 하나 정합니다. 침대나 식탁처럼 다른 일을 하는 곳은 피합니다. 장소마다 하는 일을 나누면 뇌가 그 장소에서 자동으로 그 모드로 들어갑니다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">20261126</a>, <a class="src" href="https://www.youtube.com/watch?v=GS-VuhSi1i4" title="2명의 뇌과학자가 말하는 미루는 습관 끊어내는 법 | 서울대 뇌인지학과 이인아 교수" target="_blank" rel="noopener">20260115</a></td>
+<td data-label="할 일"><strong>공부 자리 정하기</strong></td>
+<td data-label="방법">공부만 하는 자리를 하나 정합니다. 침대나 식탁처럼 다른 일을 하는 곳은 피합니다. 장소마다 하는 일을 나누면 뇌가 그 장소에서 자동으로 그 모드로 들어갑니다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">▶ 261126</a> <a class="src" href="https://www.youtube.com/watch?v=GS-VuhSi1i4" title="2명의 뇌과학자가 말하는 미루는 습관 끊어내는 법 | 서울대 뇌인지학과 이인아 교수" target="_blank" rel="noopener">▶ 260115</a></td>
 </tr>
 <tr>
-<td><strong>시야 정리하기</strong></td>
-<td>책상 위와 <strong>눈에 보이는 곳</strong>만 치웁니다. 방 전체를 치우려다 공부를 못 시작하면 안 됩니다. 장식이 많은 교실에서는 과제에서 벗어나는 시간이 39% 늘었습니다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">20261126</a>, <a class="src" href="https://www.youtube.com/watch?v=l1k2banVxBM" title="인생이 바뀌는 환경을 셋업하는 뇌과학적 방법" target="_blank" rel="noopener">20251230</a></td>
+<td data-label="할 일"><strong>시야 정리하기</strong></td>
+<td data-label="방법">책상 위와 <strong>눈에 보이는 곳</strong>만 치웁니다. 방 전체를 치우려다 공부를 못 시작하면 안 됩니다. 장식이 많은 교실에서는 과제에서 벗어나는 시간이 39% 늘었습니다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">▶ 261126</a> <a class="src" href="https://www.youtube.com/watch?v=l1k2banVxBM" title="인생이 바뀌는 환경을 셋업하는 뇌과학적 방법" target="_blank" rel="noopener">▶ 251230</a></td>
 </tr>
 <tr>
-<td><strong>스마트폰 자리 정하기</strong></td>
-<td>공부하는 동안 스마트폰은 <strong>다른 방이나 가방 속</strong>에 둡니다. 같은 공간에 없기만 해도 집중력이 올라갑니다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=KjY6OPRbht0" title="⭐️ 프로 작심삼일러 필수 시청! | 새로운 습관을 만드는 법 | 루틴의 과학" target="_blank" rel="noopener">20240111</a>, <a class="src" href="https://www.youtube.com/watch?v=bElYZLxhYpg" title="열심히 하는데 일은 왜 못할까? 뇌과학자가 알려주는 진짜 집중력 높이는 법" target="_blank" rel="noopener">20261112</a></td>
+<td data-label="할 일"><strong>스마트폰 자리 정하기</strong></td>
+<td data-label="방법">공부하는 동안 스마트폰은 <strong>다른 방이나 가방 속</strong>에 둡니다. 같은 공간에 없기만 해도 집중력이 올라갑니다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=KjY6OPRbht0" title="⭐️ 프로 작심삼일러 필수 시청! | 새로운 습관을 만드는 법 | 루틴의 과학" target="_blank" rel="noopener">▶ 240111</a> <a class="src" href="https://www.youtube.com/watch?v=bElYZLxhYpg" title="열심히 하는데 일은 왜 못할까? 뇌과학자가 알려주는 진짜 집중력 높이는 법" target="_blank" rel="noopener">▶ 261112</a></td>
 </tr>
 <tr>
-<td><strong>알림 끄기</strong></td>
-<td>카톡 같은 메신저 알림을 끕니다. 한 번 주의가 흩어지면 다시 집중하는 데 20분 넘게 걸립니다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=bElYZLxhYpg" title="열심히 하는데 일은 왜 못할까? 뇌과학자가 알려주는 진짜 집중력 높이는 법" target="_blank" rel="noopener">20261112</a></td>
+<td data-label="할 일"><strong>알림 끄기</strong></td>
+<td data-label="방법">카톡 같은 메신저 알림을 끕니다. 한 번 주의가 흩어지면 다시 집중하는 데 20분 넘게 걸립니다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=bElYZLxhYpg" title="열심히 하는데 일은 왜 못할까? 뇌과학자가 알려주는 진짜 집중력 높이는 법" target="_blank" rel="noopener">▶ 261112</a></td>
 </tr>
 <tr>
-<td><strong>조명 맞추기</strong></td>
-<td>눈이 부시지 않고, 그림자 없이 고르게 밝은 조명을 씁니다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">20261126</a></td>
+<td data-label="할 일"><strong>조명 맞추기</strong></td>
+<td data-label="방법">눈이 부시지 않고, 그림자 없이 고르게 밝은 조명을 씁니다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">▶ 261126</a></td>
 </tr>
 <tr>
-<td><strong>나쁜 습관의 계기 없애기</strong></td>
-<td>게임 바로가기, 자주 보는 영상 앱처럼 손이 먼저 가는 것을 첫 화면에서 치웁니다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=KjY6OPRbht0" title="⭐️ 프로 작심삼일러 필수 시청! | 새로운 습관을 만드는 법 | 루틴의 과학" target="_blank" rel="noopener">20240111</a></td>
+<td data-label="할 일"><strong>나쁜 습관의 계기 없애기</strong></td>
+<td data-label="방법">게임 바로가기, 자주 보는 영상 앱처럼 손이 먼저 가는 것을 첫 화면에서 치웁니다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=KjY6OPRbht0" title="⭐️ 프로 작심삼일러 필수 시청! | 새로운 습관을 만드는 법 | 루틴의 과학" target="_blank" rel="noopener">▶ 240111</a></td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="2-2-x-y">2-2. 습관 공식: "X이면 Y를 한다"</h3>
-<p>막연하게 "공부를 열심히 해야지"라고 하면 습관이 되지 않습니다. <strong>언제, 어디서, 무엇을 할지</strong>를 한 문장으로 정합니다. (<a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">20261126</a>)</p>
+<h3>2-2. 습관 공식: "X이면 Y를 한다"</h3>
+<p>막연하게 "공부를 열심히 해야지"라고 하면 습관이 되지 않습니다. <strong>언제, 어디서, 무엇을 할지</strong>를 한 문장으로 정합니다. (<a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">▶ 261126</a>)</p>
 <pre><code>[예시]
 · 아침 먹고 책상에 앉으면 → 영어 단어 20개 인출 테스트
-· 운동하고 씻고 나면     → 그날 배운 수학 개념을 백지에 설명하기
-· 잠자리에 들기 30분 전   → 오늘 한 줄 회고 + 내일 계획 한 줄
-· 집에 들어오면          → 스마트폰은 충전기(내 방 밖)에
+· 운동하고 씻고 나면 → 그날 배운 수학 개념을 백지에 설명하기
+· 잠자리에 들기 30분 전 → 오늘 한 줄 회고 + 내일 계획 한 줄
+· 집에 들어오면 → 스마트폰은 충전기(내 방 밖)에
 </code></pre>
 <ul>
-<li>같은 시간, 같은 장소에서 <strong>2주</strong>만 반복해도 습관이 자리 잡기 시작합니다. 완전히 자동이 되려면 <strong>66~200일</strong>이 걸리므로, 방학에 시작해서 개학 뒤에도 이어 가야 합니다. (<a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">20261126</a>)</li>
-<li>규칙은 <strong>단순할수록</strong> 잘 지켜집니다. "집에 오면 폰은 거실"은 지키기 쉽지만, "공부 중에는 급한 연락만 확인"은 지키기 어렵습니다. (<a class="src" href="https://www.youtube.com/watch?v=KjY6OPRbht0" title="⭐️ 프로 작심삼일러 필수 시청! | 새로운 습관을 만드는 법 | 루틴의 과학" target="_blank" rel="noopener">20240111</a>)</li>
-<li>방학 중 여행처럼 <strong>환경이 바뀌면 습관도 흔들립니다</strong>. 다녀온 날 다시 시작하면 되니 자책하지 마세요. (<a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">20261126</a>)</li>
+<li>같은 시간, 같은 장소에서 <strong>2주</strong>만 반복해도 습관이 자리 잡기 시작합니다. 완전히 자동이 되려면 <strong>66~200일</strong>이 걸리므로, 방학에 시작해서 개학 뒤에도 이어 가야 합니다. (<a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">▶ 261126</a>)</li>
+<li>규칙은 <strong>단순할수록</strong> 잘 지켜집니다. "집에 오면 폰은 거실"은 지키기 쉽지만, "공부 중에는 급한 연락만 확인"은 지키기 어렵습니다. (<a class="src" href="https://www.youtube.com/watch?v=KjY6OPRbht0" title="⭐️ 프로 작심삼일러 필수 시청! | 새로운 습관을 만드는 법 | 루틴의 과학" target="_blank" rel="noopener">▶ 240111</a>)</li>
+<li>방학 중 여행처럼 <strong>환경이 바뀌면 습관도 흔들립니다</strong>. 다녀온 날 다시 시작하면 되니 자책하지 마세요. (<a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">▶ 261126</a>)</li>
 </ul>
-<h3 id="2-3">2-3. 하루 루틴 틀 (예시: 내 몸에 맞게 고쳐서 쓰기)</h3>
-<p>아래 시간은 예시입니다. <strong>1주차에 실험하고 기록</strong>해서 나에게 맞게 바꾸세요. (<a class="src" href="https://www.youtube.com/watch?v=QueORDGQlG8" title="2명의 뇌과학자가 말하는 최고의 하루를 만드는 법? | 서울대 뇌인지학과 이인아 교수" target="_blank" rel="noopener">20260108</a>)</p>
+<h3>2-3. 하루 루틴 틀 (예시: 내 몸에 맞게 고쳐서 쓰기)</h3>
+<p>아래 시간은 예시입니다. <strong>1주차에 실험하고 기록</strong>해서 나에게 맞게 바꾸세요. (<a class="src" href="https://www.youtube.com/watch?v=QueORDGQlG8" title="2명의 뇌과학자가 말하는 최고의 하루를 만드는 법? | 서울대 뇌인지학과 이인아 교수" target="_blank" rel="noopener">▶ 260108</a>)</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -178,65 +226,65 @@ footer{color:var(--muted);font-size:13px;margin-top:48px}
 </thead>
 <tbody>
 <tr>
-<td>기상 직후</td>
-<td>알람이 울리면 바로 일어나기(다시 자지 않기), 밖에서 <strong>햇빛 쬐기</strong></td>
-<td>생체시계를 맞추고 몸을 깨운다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=oGc9VmylgM0" title="뇌과학자가 추천하는 최적의 수면 습관 | 수면과 근육량, 수면과 운동, 수면과 남성호르몬" target="_blank" rel="noopener">20240723</a>, <a class="src" href="https://www.youtube.com/watch?v=pCvxutpn8g8" title="아침형 인간 강요하는 사회, ‘미라클 모닝’보다 중요한 것 [수면의 뇌과학]" target="_blank" rel="noopener">20230918</a></td>
+<td data-label="시간대">기상 직후</td>
+<td data-label="할 일">알람이 울리면 바로 일어나기(다시 자지 않기), 밖에서 <strong>햇빛 쬐기</strong></td>
+<td data-label="왜">생체시계를 맞추고 몸을 깨운다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=oGc9VmylgM0" title="뇌과학자가 추천하는 최적의 수면 습관 | 수면과 근육량, 수면과 운동, 수면과 남성호르몬" target="_blank" rel="noopener">▶ 240723</a> <a class="src" href="https://www.youtube.com/watch?v=pCvxutpn8g8" title="아침형 인간 강요하는 사회, ‘미라클 모닝’보다 중요한 것 [수면의 뇌과학]" target="_blank" rel="noopener">▶ 230918</a></td>
 </tr>
 <tr>
-<td>오전</td>
-<td>가벼운 운동(산책, 달리기, 스트레칭) → <strong>바로 공부 블록 1</strong></td>
-<td>운동 직후가 배우기 좋은 때다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=4PorxdP_ylU" title="뇌과학자가 추천하는 최적의 운동-학습 루틴 | 1분 운동법, 아침 운동 vs 저녁 운동, 운동과 집중력&amp;학습 능력" target="_blank" rel="noopener">20240118</a></td>
+<td data-label="시간대">오전</td>
+<td data-label="할 일">가벼운 운동(산책, 달리기, 스트레칭) → <strong>바로 공부 블록 1</strong></td>
+<td data-label="왜">운동 직후가 배우기 좋은 때다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=4PorxdP_ylU" title="뇌과학자가 추천하는 최적의 운동-학습 루틴 | 1분 운동법, 아침 운동 vs 저녁 운동, 운동과 집중력&amp;학습 능력" target="_blank" rel="noopener">▶ 240118</a></td>
 </tr>
 <tr>
-<td>공부 블록</td>
-<td>시작할 때 <strong>한 줄 계획</strong> → 공부 → 끝날 때 <strong>한 줄 정리</strong></td>
-<td>메타인지가 길러진다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">20261126</a></td>
+<td data-label="시간대">공부 블록</td>
+<td data-label="할 일">시작할 때 <strong>한 줄 계획</strong> → 공부 → 끝날 때 <strong>한 줄 정리</strong></td>
+<td data-label="왜">메타인지가 길러진다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">▶ 261126</a></td>
 </tr>
 <tr>
-<td>블록 사이 쉬는 시간</td>
-<td>스마트폰 대신 <strong>멍때리기, 산책, 스트레칭</strong></td>
-<td>쇼츠를 보는 것은 쉬는 게 아니다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=m0_hsEns5Ac" title="인간의 기억에 관한 아주 신비로운 뇌과학적인 비밀들 | 기억력과 학습효과 높이는 법" target="_blank" rel="noopener">20240404</a></td>
+<td data-label="시간대">블록 사이 쉬는 시간</td>
+<td data-label="할 일">스마트폰 대신 <strong>멍때리기, 산책, 스트레칭</strong></td>
+<td data-label="왜">쇼츠를 보는 것은 쉬는 게 아니다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=m0_hsEns5Ac" title="인간의 기억에 관한 아주 신비로운 뇌과학적인 비밀들 | 기억력과 학습효과 높이는 법" target="_blank" rel="noopener">▶ 240404</a></td>
 </tr>
 <tr>
-<td>점심 이후</td>
-<td>과식 피하기. 졸리면 짧은 낮잠</td>
-<td>과식하면 식곤증이 온다. 낮잠은 뇌에 좋다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=piJFSBkP4Bg" title="멍청하고 나태해진 뇌는 왜 그럴까 - 극복은? | 뇌과학박사 장동선" target="_blank" rel="noopener">20201010</a></td>
+<td data-label="시간대">점심 이후</td>
+<td data-label="할 일">과식 피하기. 졸리면 짧은 낮잠</td>
+<td data-label="왜">과식하면 식곤증이 온다. 낮잠은 뇌에 좋다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=piJFSBkP4Bg" title="멍청하고 나태해진 뇌는 왜 그럴까 - 극복은? | 뇌과학박사 장동선" target="_blank" rel="noopener">▶ 201010</a></td>
 </tr>
 <tr>
-<td>오후</td>
-<td>공부 블록 2·3. 커피나 에너지음료는 <strong>오후 4시 전까지만</strong></td>
-<td>카페인이 분해되는 데 5~7시간 걸린다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=pCvxutpn8g8" title="아침형 인간 강요하는 사회, ‘미라클 모닝’보다 중요한 것 [수면의 뇌과학]" target="_blank" rel="noopener">20230918</a></td>
+<td data-label="시간대">오후</td>
+<td data-label="할 일">공부 블록 2·3. 커피나 에너지음료는 <strong>오후 4시 전까지만</strong></td>
+<td data-label="왜">카페인이 분해되는 데 5~7시간 걸린다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=pCvxutpn8g8" title="아침형 인간 강요하는 사회, ‘미라클 모닝’보다 중요한 것 [수면의 뇌과학]" target="_blank" rel="noopener">▶ 230918</a></td>
 </tr>
 <tr>
-<td>저녁</td>
-<td>운동 → 씻기 → <strong>그날 배운 내용 인출 복습</strong> → 자기</td>
-<td>운동, 학습, 수면이 이어지면 기억이 강해진다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=4PorxdP_ylU" title="뇌과학자가 추천하는 최적의 운동-학습 루틴 | 1분 운동법, 아침 운동 vs 저녁 운동, 운동과 집중력&amp;학습 능력" target="_blank" rel="noopener">20240118</a></td>
+<td data-label="시간대">저녁</td>
+<td data-label="할 일">운동 → 씻기 → <strong>그날 배운 내용 인출 복습</strong> → 자기</td>
+<td data-label="왜">운동, 학습, 수면이 이어지면 기억이 강해진다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=4PorxdP_ylU" title="뇌과학자가 추천하는 최적의 운동-학습 루틴 | 1분 운동법, 아침 운동 vs 저녁 운동, 운동과 집중력&amp;학습 능력" target="_blank" rel="noopener">▶ 240118</a></td>
 </tr>
 <tr>
-<td>잠들기 전</td>
-<td>하루 <strong>회고 + 내일 시뮬레이션</strong>, 스마트폰은 손이 닿지 않는 곳에</td>
-<td>셀프 리플렉션</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=QueORDGQlG8" title="2명의 뇌과학자가 말하는 최고의 하루를 만드는 법? | 서울대 뇌인지학과 이인아 교수" target="_blank" rel="noopener">20260108</a>, <a class="src" href="https://www.youtube.com/watch?v=l1k2banVxBM" title="인생이 바뀌는 환경을 셋업하는 뇌과학적 방법" target="_blank" rel="noopener">20251230</a></td>
+<td data-label="시간대">잠들기 전</td>
+<td data-label="할 일">하루 <strong>회고 + 내일 시뮬레이션</strong>, 스마트폰은 손이 닿지 않는 곳에</td>
+<td data-label="왜">셀프 리플렉션</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=QueORDGQlG8" title="2명의 뇌과학자가 말하는 최고의 하루를 만드는 법? | 서울대 뇌인지학과 이인아 교수" target="_blank" rel="noopener">▶ 260108</a> <a class="src" href="https://www.youtube.com/watch?v=l1k2banVxBM" title="인생이 바뀌는 환경을 셋업하는 뇌과학적 방법" target="_blank" rel="noopener">▶ 251230</a></td>
 </tr>
 <tr>
-<td>수면</td>
-<td><strong>같은 시간에 자고 일어나기</strong>, 하루 7~8시간</td>
-<td>공부한 내용이 장기기억으로 저장된다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=oGc9VmylgM0" title="뇌과학자가 추천하는 최적의 수면 습관 | 수면과 근육량, 수면과 운동, 수면과 남성호르몬" target="_blank" rel="noopener">20240723</a>, <a class="src" href="https://www.youtube.com/watch?v=piJFSBkP4Bg" title="멍청하고 나태해진 뇌는 왜 그럴까 - 극복은? | 뇌과학박사 장동선" target="_blank" rel="noopener">20201010</a></td>
+<td data-label="시간대">수면</td>
+<td data-label="할 일"><strong>같은 시간에 자고 일어나기</strong>, 하루 7~8시간</td>
+<td data-label="왜">공부한 내용이 장기기억으로 저장된다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=oGc9VmylgM0" title="뇌과학자가 추천하는 최적의 수면 습관 | 수면과 근육량, 수면과 운동, 수면과 남성호르몬" target="_blank" rel="noopener">▶ 240723</a> <a class="src" href="https://www.youtube.com/watch?v=piJFSBkP4Bg" title="멍청하고 나태해진 뇌는 왜 그럴까 - 극복은? | 뇌과학박사 장동선" target="_blank" rel="noopener">▶ 201010</a></td>
 </tr>
 </tbody>
 </table></div>
 <blockquote>
-<p>운동은 <strong>잠들기 4시간 전까지</strong> 마치는 것이 좋습니다. 잠들기 2시간 전에 하는 운동은 수면의 질을 떨어뜨립니다. (<a class="src" href="https://www.youtube.com/watch?v=30_n7r2HyAk" title="뇌과학자가 말하는 최적의 운동 &amp; 수면 루틴" target="_blank" rel="noopener">20250814</a>)</p>
+<p>운동은 <strong>잠들기 4시간 전까지</strong> 마치는 것이 좋습니다. 잠들기 2시간 전에 하는 운동은 수면의 질을 떨어뜨립니다. (<a class="src" href="https://www.youtube.com/watch?v=30_n7r2HyAk" title="뇌과학자가 말하는 최적의 운동 &amp; 수면 루틴" target="_blank" rel="noopener">▶ 250814</a>)</p>
 </blockquote>
-<h3 id="2-4">2-4. 주간 리듬</h3>
+<h3>2-4. 주간 리듬</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -247,27 +295,27 @@ footer{color:var(--muted);font-size:13px;margin-top:48px}
 </thead>
 <tbody>
 <tr>
-<td>월~토</td>
-<td>하루 루틴 실행 + 매일 체크리스트 표시</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=KjY6OPRbht0" title="⭐️ 프로 작심삼일러 필수 시청! | 새로운 습관을 만드는 법 | 루틴의 과학" target="_blank" rel="noopener">20240111</a></td>
+<td data-label="요일">월~토</td>
+<td data-label="할 일">하루 루틴 실행 + 매일 체크리스트 표시</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=KjY6OPRbht0" title="⭐️ 프로 작심삼일러 필수 시청! | 새로운 습관을 만드는 법 | 루틴의 과학" target="_blank" rel="noopener">▶ 240111</a></td>
 </tr>
 <tr>
-<td>토 저녁</td>
-<td><strong>주간 결산</strong>: 이번 주에 잘한 것, 못한 것, 다음 주에 바꿀 것 한 가지</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=KXd1tNIWuAI" title="실천할 수 밖에 없는 목표 설정과 실행법 | 목표 달성의 뇌과학" target="_blank" rel="noopener">20250106</a></td>
+<td data-label="요일">토 저녁</td>
+<td data-label="할 일"><strong>주간 결산</strong>: 이번 주에 잘한 것, 못한 것, 다음 주에 바꿀 것 한 가지</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=KXd1tNIWuAI" title="실천할 수 밖에 없는 목표 설정과 실행법 | 목표 달성의 뇌과학" target="_blank" rel="noopener">▶ 250106</a></td>
 </tr>
 <tr>
-<td>일</td>
-<td>한 주 동안 공부한 내용을 <strong>간격 복습</strong>(1주 전 내용 꺼내 보기). 나머지 시간은 <strong>신나게 놀기</strong></td>
-<td><a class="src" href="https://www.youtube.com/watch?v=KXd1tNIWuAI" title="실천할 수 밖에 없는 목표 설정과 실행법 | 목표 달성의 뇌과학" target="_blank" rel="noopener">20250106</a>, <a class="src" href="https://www.youtube.com/watch?v=8OjzXyCKVjo" title="놀줄 아는 사람이 공부도 잘하는 과학적인 이유! | 놀이의 뇌과학, 자녀 교육, 자기계발" target="_blank" rel="noopener">20210602</a></td>
+<td data-label="요일">일</td>
+<td data-label="할 일">한 주 동안 공부한 내용을 <strong>간격 복습</strong>(1주 전 내용 꺼내 보기). 나머지 시간은 <strong>신나게 놀기</strong></td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=KXd1tNIWuAI" title="실천할 수 밖에 없는 목표 설정과 실행법 | 목표 달성의 뇌과학" target="_blank" rel="noopener">▶ 250106</a> <a class="src" href="https://www.youtube.com/watch?v=8OjzXyCKVjo" title="놀줄 아는 사람이 공부도 잘하는 과학적인 이유! | 놀이의 뇌과학, 자녀 교육, 자기계발" target="_blank" rel="noopener">▶ 210602</a></td>
 </tr>
 </tbody>
 </table></div>
 <ul>
-<li>체크리스트로 매일 확인하면 그냥 할 때보다 <strong>3~5배(많게는 30배)</strong> 효과가 있었다고 합니다. (<a class="src" href="https://www.youtube.com/watch?v=KjY6OPRbht0" title="⭐️ 프로 작심삼일러 필수 시청! | 새로운 습관을 만드는 법 | 루틴의 과학" target="_blank" rel="noopener">20240111</a>)</li>
-<li>놀이는 낭비가 아닙니다. 하루 1~2시간이나 주말에 신나게 노는 것이 뇌에 이롭습니다. (<a class="src" href="https://www.youtube.com/watch?v=8OjzXyCKVjo" title="놀줄 아는 사람이 공부도 잘하는 과학적인 이유! | 놀이의 뇌과학, 자녀 교육, 자기계발" target="_blank" rel="noopener">20210602</a>)</li>
+<li>체크리스트로 매일 확인하면 그냥 할 때보다 <strong>3~5배(많게는 30배)</strong> 효과가 있었다고 합니다. (<a class="src" href="https://www.youtube.com/watch?v=KjY6OPRbht0" title="⭐️ 프로 작심삼일러 필수 시청! | 새로운 습관을 만드는 법 | 루틴의 과학" target="_blank" rel="noopener">▶ 240111</a>)</li>
+<li>놀이는 낭비가 아닙니다. 하루 1~2시간이나 주말에 신나게 노는 것이 뇌에 이롭습니다. (<a class="src" href="https://www.youtube.com/watch?v=8OjzXyCKVjo" title="놀줄 아는 사람이 공부도 잘하는 과학적인 이유! | 놀이의 뇌과학, 자녀 교육, 자기계발" target="_blank" rel="noopener">▶ 210602</a>)</li>
 </ul>
-<h3 id="2-5-4-45">2-5. 4주 방학 프로그램 (방학이 4~5주인 경우)</h3>
+<h3>2-5. 4주 방학 프로그램 (방학이 4~5주인 경우)</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -278,95 +326,95 @@ footer{color:var(--muted);font-size:13px;margin-top:48px}
 </thead>
 <tbody>
 <tr>
-<td><strong>1주차</strong></td>
-<td>관찰과 실험</td>
-<td>기상 시각(예: 7시, 8시)과 공부 장소(집, 독서실, 도서관)를 바꿔 보며 <strong>집중이 잘된 시간과 장소를 기록</strong>합니다. 목표는 <strong>한 가지만</strong> 정합니다. (<a class="src" href="https://www.youtube.com/watch?v=QueORDGQlG8" title="2명의 뇌과학자가 말하는 최고의 하루를 만드는 법? | 서울대 뇌인지학과 이인아 교수" target="_blank" rel="noopener">20260108</a>, <a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">20261126</a>, <a class="src" href="https://www.youtube.com/watch?v=KXd1tNIWuAI" title="실천할 수 밖에 없는 목표 설정과 실행법 | 목표 달성의 뇌과학" target="_blank" rel="noopener">20250106</a>)</td>
+<td data-label="주차"><strong>1주차</strong></td>
+<td data-label="주제">관찰과 실험</td>
+<td data-label="할 일">기상 시각(예: 7시, 8시)과 공부 장소(집, 독서실, 도서관)를 바꿔 보며 <strong>집중이 잘된 시간과 장소를 기록</strong>합니다. 목표는 <strong>한 가지만</strong> 정합니다. (<a class="src" href="https://www.youtube.com/watch?v=QueORDGQlG8" title="2명의 뇌과학자가 말하는 최고의 하루를 만드는 법? | 서울대 뇌인지학과 이인아 교수" target="_blank" rel="noopener">▶ 260108</a> <a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">▶ 261126</a> <a class="src" href="https://www.youtube.com/watch?v=KXd1tNIWuAI" title="실천할 수 밖에 없는 목표 설정과 실행법 | 목표 달성의 뇌과학" target="_blank" rel="noopener">▶ 250106</a>)</td>
 </tr>
 <tr>
-<td><strong>2주차</strong></td>
-<td>습관 고정</td>
-<td>1주차 기록을 보고 "X이면 Y" 습관 2~3개를 정합니다. <strong>같은 시간, 같은 자리에서 반복</strong>합니다. (<a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">20261126</a>)</td>
+<td data-label="주차"><strong>2주차</strong></td>
+<td data-label="주제">습관 고정</td>
+<td data-label="할 일">1주차 기록을 보고 "X이면 Y" 습관 2~3개를 정합니다. <strong>같은 시간, 같은 자리에서 반복</strong>합니다. (<a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">▶ 261126</a>)</td>
 </tr>
 <tr>
-<td><strong>3주차</strong></td>
-<td>공부법 바꾸기</td>
-<td>다시 읽기를 줄이고 <strong>인출 중심</strong>으로 바꿉니다(3장 참고). 친구와 서로 설명해 주는 스터디를 해 봅니다. (<a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">20261126</a>, <a class="src" href="https://www.youtube.com/watch?v=L8XBnAZlf7Q" title="뇌과학자가 추천하는 외국어 공부법 | 언어를 배우는 가장 좋은 시기, 지능과 외국어의 상관관계" target="_blank" rel="noopener">20240429</a>)</td>
+<td data-label="주차"><strong>3주차</strong></td>
+<td data-label="주제">공부법 바꾸기</td>
+<td data-label="할 일">다시 읽기를 줄이고 <strong>인출 중심</strong>으로 바꿉니다(3장 참고). 친구와 서로 설명해 주는 스터디를 해 봅니다. (<a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">▶ 261126</a> <a class="src" href="https://www.youtube.com/watch?v=L8XBnAZlf7Q" title="뇌과학자가 추천하는 외국어 공부법 | 언어를 배우는 가장 좋은 시기, 지능과 외국어의 상관관계" target="_blank" rel="noopener">▶ 240429</a>)</td>
 </tr>
 <tr>
-<td><strong>4주차</strong></td>
-<td>점검과 개학 대비</td>
-<td>개학 뒤 학교 일과에 맞춰 수면 시간을 <strong>조금씩</strong> 앞당깁니다. 방학 습관 가운데 학기 중에도 유지할 것 한 가지를 정합니다. (<a class="src" href="https://www.youtube.com/watch?v=pCvxutpn8g8" title="아침형 인간 강요하는 사회, ‘미라클 모닝’보다 중요한 것 [수면의 뇌과학]" target="_blank" rel="noopener">20230918</a>, <a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">20261126</a>)</td>
+<td data-label="주차"><strong>4주차</strong></td>
+<td data-label="주제">점검과 개학 대비</td>
+<td data-label="할 일">개학 뒤 학교 일과에 맞춰 수면 시간을 <strong>조금씩</strong> 앞당깁니다. 방학 습관 가운데 학기 중에도 유지할 것 한 가지를 정합니다. (<a class="src" href="https://www.youtube.com/watch?v=pCvxutpn8g8" title="아침형 인간 강요하는 사회, ‘미라클 모닝’보다 중요한 것 [수면의 뇌과학]" target="_blank" rel="noopener">▶ 230918</a> <a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">▶ 261126</a>)</td>
 </tr>
 </tbody>
 </table></div>
 <blockquote>
-<p>늦게 자던 습관을 일찍 자는 쪽으로 바꾸는 것은 반대보다 어렵습니다. 개학 직전에 한꺼번에 바꾸지 말고 <strong>4주차부터 매일 조금씩</strong> 당기세요. (<a class="src" href="https://www.youtube.com/watch?v=pCvxutpn8g8" title="아침형 인간 강요하는 사회, ‘미라클 모닝’보다 중요한 것 [수면의 뇌과학]" target="_blank" rel="noopener">20230918</a>)</p>
+<p>늦게 자던 습관을 일찍 자는 쪽으로 바꾸는 것은 반대보다 어렵습니다. 개학 직전에 한꺼번에 바꾸지 말고 <strong>4주차부터 매일 조금씩</strong> 당기세요. (<a class="src" href="https://www.youtube.com/watch?v=pCvxutpn8g8" title="아침형 인간 강요하는 사회, ‘미라클 모닝’보다 중요한 것 [수면의 뇌과학]" target="_blank" rel="noopener">▶ 230918</a>)</p>
 </blockquote>
 <hr />
-<h2 id="3">3. 성적 향상 공부법 제언</h2>
-<h3 id="1">제언 1. 다시 읽기 대신 '책 덮고 설명하기'</h3>
+</section><section class="sec" id="s3"><h2><span class="n">📈</span><span><small>PART 3</small>성적 향상 공부법 제언</span></h2>
+<h3>제언 1. 다시 읽기 대신 '책 덮고 설명하기'</h3>
 <ul>
-<li>공부를 잘한 11%는 책을 덮고 <strong>다른 사람에게 설명한다고 상상하며</strong> 스스로 테스트했습니다. 84%는 여러 번 다시 읽었는데, 효율이 떨어졌습니다. (<a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">20261126</a>)</li>
-<li>선생님 설명을 100번 듣는 것보다 <strong>내가 두세 번 설명해 보는 것</strong>이 기억에 남습니다. (<a class="src" href="https://www.youtube.com/watch?v=9uos2eMwUbg" title="일단 시작하고 행동해야 뇌가 바뀝니다 | 행동의 뇌과학" target="_blank" rel="noopener">20250410</a>)</li>
+<li>공부를 잘한 11%는 책을 덮고 <strong>다른 사람에게 설명한다고 상상하며</strong> 스스로 테스트했습니다. 84%는 여러 번 다시 읽었는데, 효율이 떨어졌습니다. (<a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">▶ 261126</a>)</li>
+<li>선생님 설명을 100번 듣는 것보다 <strong>내가 두세 번 설명해 보는 것</strong>이 기억에 남습니다. (<a class="src" href="https://www.youtube.com/watch?v=9uos2eMwUbg" title="일단 시작하고 행동해야 뇌가 바뀝니다 | 행동의 뇌과학" target="_blank" rel="noopener">▶ 250410</a>)</li>
 </ul>
-<p><strong>실천 방법</strong>
-1. 한 단원을 공부한 뒤 책을 덮습니다.
-2. 백지에 핵심 개념을 쓰거나, 초등학생 동생에게 설명하듯 말로 해 봅니다. (<a class="src" href="https://www.youtube.com/watch?v=jlIrEkLRfCA" title="장동선 박사의 공부법 | 내 뇌의 공부 유형 찾기 | 공부하는 뇌" target="_blank" rel="noopener">20201216</a>)
+<p><strong>실천 방법</strong><br />
+1. 한 단원을 공부한 뒤 책을 덮습니다.<br />
+2. 백지에 핵심 개념을 쓰거나, 초등학생 동생에게 설명하듯 말로 해 봅니다. (<a class="src" href="https://www.youtube.com/watch?v=jlIrEkLRfCA" title="장동선 박사의 공부법 | 내 뇌의 공부 유형 찾기 | 공부하는 뇌" target="_blank" rel="noopener">▶ 201216</a>)<br />
 3. 막힌 부분만 다시 펴 봅니다. 그 부분이 내가 모르는 곳입니다.</p>
-<h3 id="2_1">제언 2. 간격을 두고 다시 꺼내기</h3>
+<h3>제언 2. 간격을 두고 다시 꺼내기</h3>
 <ul>
-<li>기억은 <strong>몇 분 뒤 → 1~2일 뒤 → 1주 뒤 → 30일 뒤</strong>에 다시 떠올릴 때 굳어집니다. (<a class="src" href="https://www.youtube.com/watch?v=KXd1tNIWuAI" title="실천할 수 밖에 없는 목표 설정과 실행법 | 목표 달성의 뇌과학" target="_blank" rel="noopener">20250106</a>)</li>
-<li>오래 꺼내 쓰지 않은 기억은 잊힙니다. (<a class="src" href="https://www.youtube.com/watch?v=m0_hsEns5Ac" title="인간의 기억에 관한 아주 신비로운 뇌과학적인 비밀들 | 기억력과 학습효과 높이는 법" target="_blank" rel="noopener">20240404</a>)</li>
+<li>기억은 <strong>몇 분 뒤 → 1~2일 뒤 → 1주 뒤 → 30일 뒤</strong>에 다시 떠올릴 때 굳어집니다. (<a class="src" href="https://www.youtube.com/watch?v=KXd1tNIWuAI" title="실천할 수 밖에 없는 목표 설정과 실행법 | 목표 달성의 뇌과학" target="_blank" rel="noopener">▶ 250106</a>)</li>
+<li>오래 꺼내 쓰지 않은 기억은 잊힙니다. (<a class="src" href="https://www.youtube.com/watch?v=m0_hsEns5Ac" title="인간의 기억에 관한 아주 신비로운 뇌과학적인 비밀들 | 기억력과 학습효과 높이는 법" target="_blank" rel="noopener">▶ 240404</a>)</li>
 </ul>
 <p><strong>실천 방법</strong>: 노트 오른쪽 위에 복습할 날짜(D+1, D+7, D+30)를 적고, 그날 그 페이지를 <strong>덮은 채로</strong> 내용을 떠올려 봅니다.</p>
-<h3 id="3_1">제언 3. 시작 한 줄, 끝 한 줄</h3>
+<h3>제언 3. 시작 한 줄, 끝 한 줄</h3>
 <ul>
-<li>공부를 시작할 때 "이번 시간에는 ○○을 끝낸다", 끝날 때 "○○을 공부했고, △△이 헷갈렸다"를 <strong>한 줄씩</strong> 적습니다. 이것만으로도 학습 능력이 올라갑니다. (<a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">20261126</a>)</li>
+<li>공부를 시작할 때 "이번 시간에는 ○○을 끝낸다", 끝날 때 "○○을 공부했고, △△이 헷갈렸다"를 <strong>한 줄씩</strong> 적습니다. 이것만으로도 학습 능력이 올라갑니다. (<a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">▶ 261126</a>)</li>
 </ul>
-<h3 id="4">제언 4. 목차로 큰 그림을 먼저 보고, 질문으로 시작하기</h3>
+<h3>제언 4. 목차로 큰 그림을 먼저 보고, 질문으로 시작하기</h3>
 <ul>
-<li>새 단원은 <strong>목차와 소제목부터</strong> 훑어 전체 지도를 그린 뒤 세부 내용으로 들어갑니다. (<a class="src" href="https://www.youtube.com/watch?v=jlIrEkLRfCA" title="장동선 박사의 공부법 | 내 뇌의 공부 유형 찾기 | 공부하는 뇌" target="_blank" rel="noopener">20201216</a>)</li>
-<li>시작하기 전에 "이건 왜 이렇게 될까?" 같은 <strong>질문을 2~3개</strong> 만들어 둡니다. 궁금해지면 도파민이 나와 몰입하게 됩니다. (<a class="src" href="https://www.youtube.com/watch?v=BpdyQSkuKjg" title="뇌과학자는 이렇게 공부하고 집중합니다 | 집중력 높이는 운동, 집중력 루틴" target="_blank" rel="noopener">20240604</a>)</li>
+<li>새 단원은 <strong>목차와 소제목부터</strong> 훑어 전체 지도를 그린 뒤 세부 내용으로 들어갑니다. (<a class="src" href="https://www.youtube.com/watch?v=jlIrEkLRfCA" title="장동선 박사의 공부법 | 내 뇌의 공부 유형 찾기 | 공부하는 뇌" target="_blank" rel="noopener">▶ 201216</a>)</li>
+<li>시작하기 전에 "이건 왜 이렇게 될까?" 같은 <strong>질문을 2~3개</strong> 만들어 둡니다. 궁금해지면 도파민이 나와 몰입하게 됩니다. (<a class="src" href="https://www.youtube.com/watch?v=BpdyQSkuKjg" title="뇌과학자는 이렇게 공부하고 집중합니다 | 집중력 높이는 운동, 집중력 루틴" target="_blank" rel="noopener">▶ 240604</a>)</li>
 </ul>
-<h3 id="5">제언 5. 비슷한 과목은 떨어뜨려 놓기</h3>
+<h3>제언 5. 비슷한 과목은 떨어뜨려 놓기</h3>
 <ul>
-<li>비슷한 내용을 붙여서 공부하면 <strong>서로 간섭해 헷갈립니다</strong>. 외국어 두 개를 연달아 공부하는 경우가 대표적입니다. (<a class="src" href="https://www.youtube.com/watch?v=NTIJMiFkF1U" title="뇌를 효율적으로 이용하세요" target="_blank" rel="noopener">20251016</a>)</li>
+<li>비슷한 내용을 붙여서 공부하면 <strong>서로 간섭해 헷갈립니다</strong>. 외국어 두 개를 연달아 공부하는 경우가 대표적입니다. (<a class="src" href="https://www.youtube.com/watch?v=NTIJMiFkF1U" title="뇌를 효율적으로 이용하세요" target="_blank" rel="noopener">▶ 251016</a>)</li>
 <li><strong>실천 방법</strong>: 비슷한 과목 사이에는 성격이 다른 과목(예: 외국어 → 수학 → 다른 외국어)이나 쉬는 시간을 넣습니다. <strong>(일반 권장, 원리 응용)</strong></li>
 </ul>
-<h3 id="6">제언 6. 공부한 날은 반드시 잔다</h3>
+<h3>제언 6. 공부한 날은 반드시 잔다</h3>
 <ul>
-<li>밤을 새워 공부하면 다음 날 학습 능력이 떨어지고, 그래서 또 밤을 새우는 악순환에 빠집니다. <strong>"4시간 자면 붙고 5시간 자면 떨어진다"는 말은 틀렸습니다.</strong> (<a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">20261126</a>, <a class="src" href="https://www.youtube.com/watch?v=oGc9VmylgM0" title="뇌과학자가 추천하는 최적의 수면 습관 | 수면과 근육량, 수면과 운동, 수면과 남성호르몬" target="_blank" rel="noopener">20240723</a>)</li>
-<li>공부하고 자고, 다음 날 일어나서 다시 정리하는 습관을 들인 학생은 다시 배우는 데 드는 노력이 <strong>절반 이하</strong>였습니다. (<a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">20261126</a>)</li>
+<li>밤을 새워 공부하면 다음 날 학습 능력이 떨어지고, 그래서 또 밤을 새우는 악순환에 빠집니다. <strong>"4시간 자면 붙고 5시간 자면 떨어진다"는 말은 틀렸습니다.</strong> (<a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">▶ 261126</a> <a class="src" href="https://www.youtube.com/watch?v=oGc9VmylgM0" title="뇌과학자가 추천하는 최적의 수면 습관 | 수면과 근육량, 수면과 운동, 수면과 남성호르몬" target="_blank" rel="noopener">▶ 240723</a>)</li>
+<li>공부하고 자고, 다음 날 일어나서 다시 정리하는 습관을 들인 학생은 다시 배우는 데 드는 노력이 <strong>절반 이하</strong>였습니다. (<a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">▶ 261126</a>)</li>
 <li><strong>실천 방법</strong>: 아침 첫 공부 블록 10분은 "어제 배운 내용 떠올리기"로 시작합니다.</li>
 </ul>
-<h3 id="7">제언 7. 한 번에 한 가지</h3>
+<h3>제언 7. 한 번에 한 가지</h3>
 <ul>
-<li>멀티태스킹을 하면 <strong>주의가 나뉘어</strong> 처음부터 기억에 남지 않습니다. (<a class="src" href="https://www.youtube.com/watch?v=NTIJMiFkF1U" title="뇌를 효율적으로 이용하세요" target="_blank" rel="noopener">20251016</a>)</li>
-<li>목표가 여러 개면 효율이 40% 가까이 떨어지고, 하던 일이 끊기면 15~20분이 늦어집니다. (<a class="src" href="https://www.youtube.com/watch?v=KXd1tNIWuAI" title="실천할 수 밖에 없는 목표 설정과 실행법 | 목표 달성의 뇌과학" target="_blank" rel="noopener">20250106</a>)</li>
-<li><strong>실천 방법</strong>: 공부 블록 하나에는 과목 하나만. 음악을 들을 거라면 늘 듣는 '집중용 플레이리스트'로 정해 둡니다. (<a class="src" href="https://www.youtube.com/watch?v=BpdyQSkuKjg" title="뇌과학자는 이렇게 공부하고 집중합니다 | 집중력 높이는 운동, 집중력 루틴" target="_blank" rel="noopener">20240604</a>)</li>
+<li>멀티태스킹을 하면 <strong>주의가 나뉘어</strong> 처음부터 기억에 남지 않습니다. (<a class="src" href="https://www.youtube.com/watch?v=NTIJMiFkF1U" title="뇌를 효율적으로 이용하세요" target="_blank" rel="noopener">▶ 251016</a>)</li>
+<li>목표가 여러 개면 효율이 40% 가까이 떨어지고, 하던 일이 끊기면 15~20분이 늦어집니다. (<a class="src" href="https://www.youtube.com/watch?v=KXd1tNIWuAI" title="실천할 수 밖에 없는 목표 설정과 실행법 | 목표 달성의 뇌과학" target="_blank" rel="noopener">▶ 250106</a>)</li>
+<li><strong>실천 방법</strong>: 공부 블록 하나에는 과목 하나만. 음악을 들을 거라면 늘 듣는 '집중용 플레이리스트'로 정해 둡니다. (<a class="src" href="https://www.youtube.com/watch?v=BpdyQSkuKjg" title="뇌과학자는 이렇게 공부하고 집중합니다 | 집중력 높이는 운동, 집중력 루틴" target="_blank" rel="noopener">▶ 240604</a>)</li>
 </ul>
-<h3 id="8-15">제언 8. 인터넷 강의는 1.5배속까지 괜찮다. 대신 들은 뒤 꺼내 보기</h3>
+<h3>제언 8. 인터넷 강의는 1.5배속까지 괜찮다. 대신 들은 뒤 꺼내 보기</h3>
 <ul>
-<li>지식을 전달하는 영상은 <strong>1.5배속</strong>에서 이해와 기억에 문제가 없었습니다. 2배속에서도 젊은 층은 오히려 집중이 높아진 연구가 있습니다. (<a class="src" href="https://www.youtube.com/watch?v=MgHLOutVGZ8" title="뇌는 영상 2배속 시청을 할 때 어떤 상태일까?" target="_blank" rel="noopener">20250923</a>)</li>
-<li>다만 보기만 하는 것은 '입력'입니다. 본 뒤에 <strong>제언 1(책 덮고 설명하기)</strong>을 꼭 붙이세요. (<a class="src" href="https://www.youtube.com/watch?v=9uos2eMwUbg" title="일단 시작하고 행동해야 뇌가 바뀝니다 | 행동의 뇌과학" target="_blank" rel="noopener">20250410</a>)</li>
+<li>지식을 전달하는 영상은 <strong>1.5배속</strong>에서 이해와 기억에 문제가 없었습니다. 2배속에서도 젊은 층은 오히려 집중이 높아진 연구가 있습니다. (<a class="src" href="https://www.youtube.com/watch?v=MgHLOutVGZ8" title="뇌는 영상 2배속 시청을 할 때 어떤 상태일까?" target="_blank" rel="noopener">▶ 250923</a>)</li>
+<li>다만 보기만 하는 것은 '입력'입니다. 본 뒤에 <strong>제언 1(책 덮고 설명하기)</strong>을 꼭 붙이세요. (<a class="src" href="https://www.youtube.com/watch?v=9uos2eMwUbg" title="일단 시작하고 행동해야 뇌가 바뀝니다 | 행동의 뇌과학" target="_blank" rel="noopener">▶ 250410</a>)</li>
 </ul>
-<h3 id="9-ai">제언 9. AI는 정답 자판기가 아니라 토론 상대로</h3>
+<h3>제언 9. AI는 정답 자판기가 아니라 토론 상대로</h3>
 <ul>
-<li>AI에게 글을 대신 쓰게 하면 뇌의 연결성이 40~50% 줄고, 내가 쓴 내용도 기억하지 못합니다. AI에 기대는 습관이 들면 혼자 할 때 실력이 원래대로 돌아오지 않았습니다. (<a class="src" href="https://www.youtube.com/watch?v=AYzVkjG-W-U" title="챗GPT 이렇게 쓰면 뇌 기능이 저하됩니다" target="_blank" rel="noopener">20250724</a>)</li>
+<li>AI에게 글을 대신 쓰게 하면 뇌의 연결성이 40~50% 줄고, 내가 쓴 내용도 기억하지 못합니다. AI에 기대는 습관이 들면 혼자 할 때 실력이 원래대로 돌아오지 않았습니다. (<a class="src" href="https://www.youtube.com/watch?v=AYzVkjG-W-U" title="챗GPT 이렇게 쓰면 뇌 기능이 저하됩니다" target="_blank" rel="noopener">▶ 250724</a>)</li>
 <li><strong>실천 방법</strong></li>
 <li>먼저 <strong>내가 풀고 내가 답을 쓴 뒤</strong>, AI에게 "다른 풀이나 관점이 있어?"라고 묻습니다.</li>
 <li>"내 설명에서 틀린 곳을 찾아 줘"처럼 <strong>내 생각을 검증하는 용도</strong>로 씁니다.</li>
-<li>AI의 답을 친구나 선생님과 함께 검토합니다. (<a class="src" href="https://www.youtube.com/watch?v=AYzVkjG-W-U" title="챗GPT 이렇게 쓰면 뇌 기능이 저하됩니다" target="_blank" rel="noopener">20250724</a>)</li>
+<li>AI의 답을 친구나 선생님과 함께 검토합니다. (<a class="src" href="https://www.youtube.com/watch?v=AYzVkjG-W-U" title="챗GPT 이렇게 쓰면 뇌 기능이 저하됩니다" target="_blank" rel="noopener">▶ 250724</a>)</li>
 </ul>
-<h3 id="10">제언 10. 함께, 놀이처럼</h3>
+<h3>제언 10. 함께, 놀이처럼</h3>
 <ul>
-<li>옆에서 누군가 같이 공부하기만 해도 학습 효과가 올라갑니다. <strong>스터디 모임</strong>을 만들어 서로 설명해 주면 제언 1까지 함께 할 수 있습니다. (<a class="src" href="https://www.youtube.com/watch?v=L8XBnAZlf7Q" title="뇌과학자가 추천하는 외국어 공부법 | 언어를 배우는 가장 좋은 시기, 지능과 외국어의 상관관계" target="_blank" rel="noopener">20240429</a>)</li>
-<li>경쟁(친구와 퀴즈 대결), 불확실성(무작위로 문제 뽑기) 같은 <strong>놀이 요소</strong>를 넣어 봅니다. (<a class="src" href="https://www.youtube.com/watch?v=8OjzXyCKVjo" title="놀줄 아는 사람이 공부도 잘하는 과학적인 이유! | 놀이의 뇌과학, 자녀 교육, 자기계발" target="_blank" rel="noopener">20210602</a>)</li>
-<li>문제 난이도는 <strong>조금 어려운 정도</strong>가 좋습니다. 너무 쉬우면 지루하고 너무 어려우면 포기하게 됩니다. (<a class="src" href="https://www.youtube.com/watch?v=KXd1tNIWuAI" title="실천할 수 밖에 없는 목표 설정과 실행법 | 목표 달성의 뇌과학" target="_blank" rel="noopener">20250106</a>)</li>
+<li>옆에서 누군가 같이 공부하기만 해도 학습 효과가 올라갑니다. <strong>스터디 모임</strong>을 만들어 서로 설명해 주면 제언 1까지 함께 할 수 있습니다. (<a class="src" href="https://www.youtube.com/watch?v=L8XBnAZlf7Q" title="뇌과학자가 추천하는 외국어 공부법 | 언어를 배우는 가장 좋은 시기, 지능과 외국어의 상관관계" target="_blank" rel="noopener">▶ 240429</a>)</li>
+<li>경쟁(친구와 퀴즈 대결), 불확실성(무작위로 문제 뽑기) 같은 <strong>놀이 요소</strong>를 넣어 봅니다. (<a class="src" href="https://www.youtube.com/watch?v=8OjzXyCKVjo" title="놀줄 아는 사람이 공부도 잘하는 과학적인 이유! | 놀이의 뇌과학, 자녀 교육, 자기계발" target="_blank" rel="noopener">▶ 210602</a>)</li>
+<li>문제 난이도는 <strong>조금 어려운 정도</strong>가 좋습니다. 너무 쉬우면 지루하고 너무 어려우면 포기하게 됩니다. (<a class="src" href="https://www.youtube.com/watch?v=KXd1tNIWuAI" title="실천할 수 밖에 없는 목표 설정과 실행법 | 목표 달성의 뇌과학" target="_blank" rel="noopener">▶ 250106</a>)</li>
 </ul>
 <hr />
-<h2 id="4_1">4. 컨디션 관리</h2>
-<h3 id="4-1">4-1. 수면</h3>
+</section><section class="sec" id="s4"><h2><span class="n">😴</span><span><small>PART 4</small>컨디션 관리</span></h2>
+<h3>4-1. 수면</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -376,35 +424,35 @@ footer{color:var(--muted);font-size:13px;margin-top:48px}
 </thead>
 <tbody>
 <tr>
-<td><strong>하루 7~8시간</strong>, 매일 같은 시각에 자고 일어나기(몇 시간 자느냐보다 규칙성이 중요)</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=piJFSBkP4Bg" title="멍청하고 나태해진 뇌는 왜 그럴까 - 극복은? | 뇌과학박사 장동선" target="_blank" rel="noopener">20201010</a>, <a class="src" href="https://www.youtube.com/watch?v=oGc9VmylgM0" title="뇌과학자가 추천하는 최적의 수면 습관 | 수면과 근육량, 수면과 운동, 수면과 남성호르몬" target="_blank" rel="noopener">20240723</a></td>
+<td data-label="할 일"><strong>하루 7~8시간</strong>, 매일 같은 시각에 자고 일어나기(몇 시간 자느냐보다 규칙성이 중요)</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=piJFSBkP4Bg" title="멍청하고 나태해진 뇌는 왜 그럴까 - 극복은? | 뇌과학박사 장동선" target="_blank" rel="noopener">▶ 201010</a> <a class="src" href="https://www.youtube.com/watch?v=oGc9VmylgM0" title="뇌과학자가 추천하는 최적의 수면 습관 | 수면과 근육량, 수면과 운동, 수면과 남성호르몬" target="_blank" rel="noopener">▶ 240723</a></td>
 </tr>
 <tr>
-<td>아침에 일어나면 밖에서 햇빛 쬐기</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=pCvxutpn8g8" title="아침형 인간 강요하는 사회, ‘미라클 모닝’보다 중요한 것 [수면의 뇌과학]" target="_blank" rel="noopener">20230918</a></td>
+<td data-label="할 일">아침에 일어나면 밖에서 햇빛 쬐기</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=pCvxutpn8g8" title="아침형 인간 강요하는 사회, ‘미라클 모닝’보다 중요한 것 [수면의 뇌과학]" target="_blank" rel="noopener">▶ 230918</a></td>
 </tr>
 <tr>
-<td>카페인은 오후 4시 전까지만</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=pCvxutpn8g8" title="아침형 인간 강요하는 사회, ‘미라클 모닝’보다 중요한 것 [수면의 뇌과학]" target="_blank" rel="noopener">20230918</a></td>
+<td data-label="할 일">카페인은 오후 4시 전까지만</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=pCvxutpn8g8" title="아침형 인간 강요하는 사회, ‘미라클 모닝’보다 중요한 것 [수면의 뇌과학]" target="_blank" rel="noopener">▶ 230918</a></td>
 </tr>
 <tr>
-<td>알람이 울리면 바로 일어나기. 알람 소리는 기분 좋은 음악으로</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=oGc9VmylgM0" title="뇌과학자가 추천하는 최적의 수면 습관 | 수면과 근육량, 수면과 운동, 수면과 남성호르몬" target="_blank" rel="noopener">20240723</a></td>
+<td data-label="할 일">알람이 울리면 바로 일어나기. 알람 소리는 기분 좋은 음악으로</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=oGc9VmylgM0" title="뇌과학자가 추천하는 최적의 수면 습관 | 수면과 근육량, 수면과 운동, 수면과 남성호르몬" target="_blank" rel="noopener">▶ 240723</a></td>
 </tr>
 <tr>
-<td>침대에 스마트폰 가져가지 않기(충전기는 방 밖에)</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=l1k2banVxBM" title="인생이 바뀌는 환경을 셋업하는 뇌과학적 방법" target="_blank" rel="noopener">20251230</a></td>
+<td data-label="할 일">침대에 스마트폰 가져가지 않기(충전기는 방 밖에)</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=l1k2banVxBM" title="인생이 바뀌는 환경을 셋업하는 뇌과학적 방법" target="_blank" rel="noopener">▶ 251230</a></td>
 </tr>
 <tr>
-<td>잠이 부족한 날은 식욕이 늘어난다는 것을 알고 야식 피하기</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=30_n7r2HyAk" title="뇌과학자가 말하는 최적의 운동 &amp; 수면 루틴" target="_blank" rel="noopener">20250814</a></td>
+<td data-label="할 일">잠이 부족한 날은 식욕이 늘어난다는 것을 알고 야식 피하기</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=30_n7r2HyAk" title="뇌과학자가 말하는 최적의 운동 &amp; 수면 루틴" target="_blank" rel="noopener">▶ 250814</a></td>
 </tr>
 </tbody>
 </table></div>
 <blockquote>
-<p>자기 전에 꼭 스마트폰을 봐야 한다면 쇼츠 대신 <strong>외국어 단어 앱</strong>처럼 머리를 쓰는 것을 고르세요. 오히려 잠이 잘 오고 자기 전에 본 내용이 잘 남습니다. (<a class="src" href="https://www.youtube.com/watch?v=L8XBnAZlf7Q" title="뇌과학자가 추천하는 외국어 공부법 | 언어를 배우는 가장 좋은 시기, 지능과 외국어의 상관관계" target="_blank" rel="noopener">20240429</a>)</p>
+<p>자기 전에 꼭 스마트폰을 봐야 한다면 쇼츠 대신 <strong>외국어 단어 앱</strong>처럼 머리를 쓰는 것을 고르세요. 오히려 잠이 잘 오고 자기 전에 본 내용이 잘 남습니다. (<a class="src" href="https://www.youtube.com/watch?v=L8XBnAZlf7Q" title="뇌과학자가 추천하는 외국어 공부법 | 언어를 배우는 가장 좋은 시기, 지능과 외국어의 상관관계" target="_blank" rel="noopener">▶ 240429</a>)</p>
 </blockquote>
-<h3 id="4-2">4-2. 운동</h3>
+<h3>4-2. 운동</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -414,46 +462,46 @@ footer{color:var(--muted);font-size:13px;margin-top:48px}
 </thead>
 <tbody>
 <tr>
-<td>공부 전에 가볍게 운동하기(운동 직후가 배우기 좋은 때)</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=4PorxdP_ylU" title="뇌과학자가 추천하는 최적의 운동-학습 루틴 | 1분 운동법, 아침 운동 vs 저녁 운동, 운동과 집중력&amp;학습 능력" target="_blank" rel="noopener">20240118</a></td>
+<td data-label="할 일">공부 전에 가볍게 운동하기(운동 직후가 배우기 좋은 때)</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=4PorxdP_ylU" title="뇌과학자가 추천하는 최적의 운동-학습 루틴 | 1분 운동법, 아침 운동 vs 저녁 운동, 운동과 집중력&amp;학습 능력" target="_blank" rel="noopener">▶ 240118</a></td>
 </tr>
 <tr>
-<td>오래 앉아 있을 때는 <strong>20분마다 일어나 1분 스쿼트</strong></td>
-<td><a class="src" href="https://www.youtube.com/watch?v=4PorxdP_ylU" title="뇌과학자가 추천하는 최적의 운동-학습 루틴 | 1분 운동법, 아침 운동 vs 저녁 운동, 운동과 집중력&amp;학습 능력" target="_blank" rel="noopener">20240118</a></td>
+<td data-label="할 일">오래 앉아 있을 때는 <strong>20분마다 일어나 1분 스쿼트</strong></td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=4PorxdP_ylU" title="뇌과학자가 추천하는 최적의 운동-학습 루틴 | 1분 운동법, 아침 운동 vs 저녁 운동, 운동과 집중력&amp;학습 능력" target="_blank" rel="noopener">▶ 240118</a></td>
 </tr>
 <tr>
-<td>머리가 멍하거나 공부가 안 될 때는 스트레칭, 한 발 서기 같은 균형 운동, 찬물 세수로 리셋</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=BpdyQSkuKjg" title="뇌과학자는 이렇게 공부하고 집중합니다 | 집중력 높이는 운동, 집중력 루틴" target="_blank" rel="noopener">20240604</a></td>
+<td data-label="할 일">머리가 멍하거나 공부가 안 될 때는 스트레칭, 한 발 서기 같은 균형 운동, 찬물 세수로 리셋</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=BpdyQSkuKjg" title="뇌과학자는 이렇게 공부하고 집중합니다 | 집중력 높이는 운동, 집중력 루틴" target="_blank" rel="noopener">▶ 240604</a></td>
 </tr>
 <tr>
-<td>태권도, 춤처럼 몸과 뇌를 같이 쓰는 운동은 주의력에 도움</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=4PorxdP_ylU" title="뇌과학자가 추천하는 최적의 운동-학습 루틴 | 1분 운동법, 아침 운동 vs 저녁 운동, 운동과 집중력&amp;학습 능력" target="_blank" rel="noopener">20240118</a></td>
+<td data-label="할 일">태권도, 춤처럼 몸과 뇌를 같이 쓰는 운동은 주의력에 도움</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=4PorxdP_ylU" title="뇌과학자가 추천하는 최적의 운동-학습 루틴 | 1분 운동법, 아침 운동 vs 저녁 운동, 운동과 집중력&amp;학습 능력" target="_blank" rel="noopener">▶ 240118</a></td>
 </tr>
 <tr>
-<td>달리기는 처음에 아주 천천히</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=30_n7r2HyAk" title="뇌과학자가 말하는 최적의 운동 &amp; 수면 루틴" target="_blank" rel="noopener">20250814</a></td>
+<td data-label="할 일">달리기는 처음에 아주 천천히</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=30_n7r2HyAk" title="뇌과학자가 말하는 최적의 운동 &amp; 수면 루틴" target="_blank" rel="noopener">▶ 250814</a></td>
 </tr>
 <tr>
-<td>운동은 잠들기 4시간 전까지</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=30_n7r2HyAk" title="뇌과학자가 말하는 최적의 운동 &amp; 수면 루틴" target="_blank" rel="noopener">20250814</a></td>
+<td data-label="할 일">운동은 잠들기 4시간 전까지</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=30_n7r2HyAk" title="뇌과학자가 말하는 최적의 운동 &amp; 수면 루틴" target="_blank" rel="noopener">▶ 250814</a></td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="4-3">4-3. 스마트폰과 쇼츠</h3>
+<h3>4-3. 스마트폰과 쇼츠</h3>
 <ul>
-<li>문제는 스마트폰 자체보다 <strong>알림</strong>과 <strong>끌려다니는 사용 방식</strong>입니다. (<a class="src" href="https://www.youtube.com/watch?v=bElYZLxhYpg" title="열심히 하는데 일은 왜 못할까? 뇌과학자가 알려주는 진짜 집중력 높이는 법" target="_blank" rel="noopener">20261112</a>)</li>
-<li>쇼츠는 보상이 끊임없이 와서 <strong>주도권을 빼앗습니다</strong>. 하루 한 번 <strong>종이책을 읽는 시간</strong>을 넣어 주도권을 되찾으세요. (<a class="src" href="https://www.youtube.com/watch?v=FIQXUO1mIkI" title="20만 기념 뇌과학 궁금증들 총정리 | 쇼츠와 팝콘 브레인, 심리 결핍과 식욕, 좁은 시야를 넓히는 법, 무대 공포증, 삶의 기둥" target="_blank" rel="noopener">20231102</a>)</li>
-<li>스마트폰에 빠지는 것은 <strong>자율성, 유능감, 연결감</strong>이 부족하다는 신호일 수 있습니다. 방학에는 내가 고른 활동, 실력이 느는 게 보이는 취미, 친구와 함께하는 운동으로 이 세 가지를 채워 보세요. (<a class="src" href="https://www.youtube.com/watch?v=bElYZLxhYpg" title="열심히 하는데 일은 왜 못할까? 뇌과학자가 알려주는 진짜 집중력 높이는 법" target="_blank" rel="noopener">20261112</a>)</li>
+<li>문제는 스마트폰 자체보다 <strong>알림</strong>과 <strong>끌려다니는 사용 방식</strong>입니다. (<a class="src" href="https://www.youtube.com/watch?v=bElYZLxhYpg" title="열심히 하는데 일은 왜 못할까? 뇌과학자가 알려주는 진짜 집중력 높이는 법" target="_blank" rel="noopener">▶ 261112</a>)</li>
+<li>쇼츠는 보상이 끊임없이 와서 <strong>주도권을 빼앗습니다</strong>. 하루 한 번 <strong>종이책을 읽는 시간</strong>을 넣어 주도권을 되찾으세요. (<a class="src" href="https://www.youtube.com/watch?v=FIQXUO1mIkI" title="20만 기념 뇌과학 궁금증들 총정리 | 쇼츠와 팝콘 브레인, 심리 결핍과 식욕, 좁은 시야를 넓히는 법, 무대 공포증, 삶의 기둥" target="_blank" rel="noopener">▶ 231102</a>)</li>
+<li>스마트폰에 빠지는 것은 <strong>자율성, 유능감, 연결감</strong>이 부족하다는 신호일 수 있습니다. 방학에는 내가 고른 활동, 실력이 느는 게 보이는 취미, 친구와 함께하는 운동으로 이 세 가지를 채워 보세요. (<a class="src" href="https://www.youtube.com/watch?v=bElYZLxhYpg" title="열심히 하는데 일은 왜 못할까? 뇌과학자가 알려주는 진짜 집중력 높이는 법" target="_blank" rel="noopener">▶ 261112</a>)</li>
 </ul>
-<h3 id="4-4">4-4. 마음 관리</h3>
+<h3>4-4. 마음 관리</h3>
 <ul>
-<li><strong>불안하면 학습에 브레이크가 걸립니다.</strong> "몇 등이지?"보다 "어제보다 나아졌나?"를 봅니다. (<a class="src" href="https://www.youtube.com/watch?v=it2SrTNsqTc" title="남들보다 효율적이고 즐겁게 공부하는 방법 | 자신의 잠재력을 찾는 법 | 스탠퍼드 부학장 폴킴 x 뇌과학자 장동선" target="_blank" rel="noopener">20240124</a>)</li>
-<li>등수라는 한 가지 기준으로만 나를 평가하지 않습니다. "나는 문과형이라 수학은 안 돼" 같은 <strong>꼬리표에는 근거가 없습니다.</strong> (<a class="src" href="https://www.youtube.com/watch?v=QueORDGQlG8" title="2명의 뇌과학자가 말하는 최고의 하루를 만드는 법? | 서울대 뇌인지학과 이인아 교수" target="_blank" rel="noopener">20260108</a>)</li>
-<li>깜빡하는 것은 대부분 정상적인 망각입니다. 그 때문에 스트레스를 받지 마세요. (<a class="src" href="https://www.youtube.com/watch?v=NTIJMiFkF1U" title="뇌를 효율적으로 이용하세요" target="_blank" rel="noopener">20251016</a>)</li>
-<li>숨을 깊게 쉬는 것은 몸을 내 뜻대로 다스릴 수 있는 가장 쉬운 방법입니다. 하루 7번 깊게 호흡해 보세요. (<a class="src" href="https://www.youtube.com/watch?v=bElYZLxhYpg" title="열심히 하는데 일은 왜 못할까? 뇌과학자가 알려주는 진짜 집중력 높이는 법" target="_blank" rel="noopener">20261112</a>)</li>
+<li><strong>불안하면 학습에 브레이크가 걸립니다.</strong> "몇 등이지?"보다 "어제보다 나아졌나?"를 봅니다. (<a class="src" href="https://www.youtube.com/watch?v=it2SrTNsqTc" title="남들보다 효율적이고 즐겁게 공부하는 방법 | 자신의 잠재력을 찾는 법 | 스탠퍼드 부학장 폴킴 x 뇌과학자 장동선" target="_blank" rel="noopener">▶ 240124</a>)</li>
+<li>등수라는 한 가지 기준으로만 나를 평가하지 않습니다. "나는 문과형이라 수학은 안 돼" 같은 <strong>꼬리표에는 근거가 없습니다.</strong> (<a class="src" href="https://www.youtube.com/watch?v=QueORDGQlG8" title="2명의 뇌과학자가 말하는 최고의 하루를 만드는 법? | 서울대 뇌인지학과 이인아 교수" target="_blank" rel="noopener">▶ 260108</a>)</li>
+<li>깜빡하는 것은 대부분 정상적인 망각입니다. 그 때문에 스트레스를 받지 마세요. (<a class="src" href="https://www.youtube.com/watch?v=NTIJMiFkF1U" title="뇌를 효율적으로 이용하세요" target="_blank" rel="noopener">▶ 251016</a>)</li>
+<li>숨을 깊게 쉬는 것은 몸을 내 뜻대로 다스릴 수 있는 가장 쉬운 방법입니다. 하루 7번 깊게 호흡해 보세요. (<a class="src" href="https://www.youtube.com/watch?v=bElYZLxhYpg" title="열심히 하는데 일은 왜 못할까? 뇌과학자가 알려주는 진짜 집중력 높이는 법" target="_blank" rel="noopener">▶ 261112</a>)</li>
 </ul>
 <hr />
-<h2 id="5_1">5. 동기와 미루기 처방</h2>
+</section><section class="sec" id="s5"><h2><span class="n">🔥</span><span><small>PART 5</small>동기와 미루기 처방</span></h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -464,156 +512,78 @@ footer{color:var(--muted);font-size:13px;margin-top:48px}
 </thead>
 <tbody>
 <tr>
-<td>"의욕이 안 생겨요"</td>
-<td>의욕을 기다리지 말고 <strong>5분만 시작</strong>합니다. 시작하면 의욕이 따라옵니다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=9uos2eMwUbg" title="일단 시작하고 행동해야 뇌가 바뀝니다 | 행동의 뇌과학" target="_blank" rel="noopener">20250410</a></td>
+<td data-label="증상">"의욕이 안 생겨요"</td>
+<td data-label="처방">의욕을 기다리지 말고 <strong>5분만 시작</strong>합니다. 시작하면 의욕이 따라옵니다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=9uos2eMwUbg" title="일단 시작하고 행동해야 뇌가 바뀝니다 | 행동의 뇌과학" target="_blank" rel="noopener">▶ 250410</a></td>
 </tr>
 <tr>
-<td>"목표가 너무 많아요"</td>
-<td>방학 목표는 <strong>한 가지</strong>만 정하고, 이루면 다음 목표를 정합니다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=KXd1tNIWuAI" title="실천할 수 밖에 없는 목표 설정과 실행법 | 목표 달성의 뇌과학" target="_blank" rel="noopener">20250106</a></td>
+<td data-label="증상">"목표가 너무 많아요"</td>
+<td data-label="처방">방학 목표는 <strong>한 가지</strong>만 정하고, 이루면 다음 목표를 정합니다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=KXd1tNIWuAI" title="실천할 수 밖에 없는 목표 설정과 실행법 | 목표 달성의 뇌과학" target="_blank" rel="noopener">▶ 250106</a></td>
 </tr>
 <tr>
-<td>"목표가 너무 커서 엄두가 안 나요"</td>
-<td><strong>단계별로 쪼갭니다</strong>(5km 먼저, 그다음 10km)</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=GS-VuhSi1i4" title="2명의 뇌과학자가 말하는 미루는 습관 끊어내는 법 | 서울대 뇌인지학과 이인아 교수" target="_blank" rel="noopener">20260115</a></td>
+<td data-label="증상">"목표가 너무 커서 엄두가 안 나요"</td>
+<td data-label="처방"><strong>단계별로 쪼갭니다</strong>(5km 먼저, 그다음 10km)</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=GS-VuhSi1i4" title="2명의 뇌과학자가 말하는 미루는 습관 끊어내는 법 | 서울대 뇌인지학과 이인아 교수" target="_blank" rel="noopener">▶ 260115</a></td>
 </tr>
 <tr>
-<td>"왜 해야 하는지 모르겠어요"</td>
-<td><strong>나에게 어떤 의미인지</strong>를 먼저 적어 봅니다. 남이 넣어 준 기름으로는 오래 달릴 수 없습니다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=GS-VuhSi1i4" title="2명의 뇌과학자가 말하는 미루는 습관 끊어내는 법 | 서울대 뇌인지학과 이인아 교수" target="_blank" rel="noopener">20260115</a>, <a class="src" href="https://www.youtube.com/watch?v=it2SrTNsqTc" title="남들보다 효율적이고 즐겁게 공부하는 방법 | 자신의 잠재력을 찾는 법 | 스탠퍼드 부학장 폴킴 x 뇌과학자 장동선" target="_blank" rel="noopener">20240124</a></td>
+<td data-label="증상">"왜 해야 하는지 모르겠어요"</td>
+<td data-label="처방"><strong>나에게 어떤 의미인지</strong>를 먼저 적어 봅니다. 남이 넣어 준 기름으로는 오래 달릴 수 없습니다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=GS-VuhSi1i4" title="2명의 뇌과학자가 말하는 미루는 습관 끊어내는 법 | 서울대 뇌인지학과 이인아 교수" target="_blank" rel="noopener">▶ 260115</a> <a class="src" href="https://www.youtube.com/watch?v=it2SrTNsqTc" title="남들보다 효율적이고 즐겁게 공부하는 방법 | 자신의 잠재력을 찾는 법 | 스탠퍼드 부학장 폴킴 x 뇌과학자 장동선" target="_blank" rel="noopener">▶ 240124</a></td>
 </tr>
 <tr>
-<td>"해 봤다가 못하면 어떡해요"</td>
-<td>머릿속 시뮬레이션만 하지 말고 <strong>작은 목표로 직접 부딪쳐 봅니다</strong>. 아기 새도 수백 번 쪼아야 알을 깹니다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=GS-VuhSi1i4" title="2명의 뇌과학자가 말하는 미루는 습관 끊어내는 법 | 서울대 뇌인지학과 이인아 교수" target="_blank" rel="noopener">20260115</a></td>
+<td data-label="증상">"해 봤다가 못하면 어떡해요"</td>
+<td data-label="처방">머릿속 시뮬레이션만 하지 말고 <strong>작은 목표로 직접 부딪쳐 봅니다</strong>. 아기 새도 수백 번 쪼아야 알을 깹니다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=GS-VuhSi1i4" title="2명의 뇌과학자가 말하는 미루는 습관 끊어내는 법 | 서울대 뇌인지학과 이인아 교수" target="_blank" rel="noopener">▶ 260115</a></td>
 </tr>
 <tr>
-<td>"자꾸 딴짓으로 새요"</td>
-<td>넘어질 순간을 미리 예상하고 <strong>장치를 해 둡니다</strong>(율리시스 계약: 폰을 가족에게 맡기기 등)</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=KXd1tNIWuAI" title="실천할 수 밖에 없는 목표 설정과 실행법 | 목표 달성의 뇌과학" target="_blank" rel="noopener">20250106</a></td>
+<td data-label="증상">"자꾸 딴짓으로 새요"</td>
+<td data-label="처방">넘어질 순간을 미리 예상하고 <strong>장치를 해 둡니다</strong>(율리시스 계약: 폰을 가족에게 맡기기 등)</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=KXd1tNIWuAI" title="실천할 수 밖에 없는 목표 설정과 실행법 | 목표 달성의 뇌과학" target="_blank" rel="noopener">▶ 250106</a></td>
 </tr>
 <tr>
-<td>"책상 정리만 하다 하루가 가요"</td>
-<td>정리는 <strong>15분 이내, 눈에 보이는 곳만</strong> 하고 바로 공부로 넘어갑니다. 길어지는 청소는 도피입니다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=l1k2banVxBM" title="인생이 바뀌는 환경을 셋업하는 뇌과학적 방법" target="_blank" rel="noopener">20251230</a></td>
+<td data-label="증상">"책상 정리만 하다 하루가 가요"</td>
+<td data-label="처방">정리는 <strong>15분 이내, 눈에 보이는 곳만</strong> 하고 바로 공부로 넘어갑니다. 길어지는 청소는 도피입니다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=l1k2banVxBM" title="인생이 바뀌는 환경을 셋업하는 뇌과학적 방법" target="_blank" rel="noopener">▶ 251230</a></td>
 </tr>
 <tr>
-<td>"작심삼일이에요"</td>
-<td>목표를 <strong>친구나 가족에게 알리고</strong> 매일 인증합니다. 응원과 인정이 계약처럼 작동합니다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=ToA-VSWXBl0" title="꾸준함을 만드는 방법은 따로 있어요" target="_blank" rel="noopener">20260305</a>, <a class="src" href="https://www.youtube.com/watch?v=VT9NGanOC_E" title="완벽해지려다 자꾸 미루는 당신을 위한 솔루션" target="_blank" rel="noopener">20260226</a></td>
+<td data-label="증상">"작심삼일이에요"</td>
+<td data-label="처방">목표를 <strong>친구나 가족에게 알리고</strong> 매일 인증합니다. 응원과 인정이 계약처럼 작동합니다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=ToA-VSWXBl0" title="꾸준함을 만드는 방법은 따로 있어요" target="_blank" rel="noopener">▶ 260305</a> <a class="src" href="https://www.youtube.com/watch?v=VT9NGanOC_E" title="완벽해지려다 자꾸 미루는 당신을 위한 솔루션" target="_blank" rel="noopener">▶ 260226</a></td>
 </tr>
 <tr>
-<td>"내가 어떤 사람인지 모르겠어요"</td>
-<td><strong>가치 확언</strong>: "나는 ○○을 중요하게 여기고 △△한 사람이 되고 싶다"를 적어 봅니다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=ToA-VSWXBl0" title="꾸준함을 만드는 방법은 따로 있어요" target="_blank" rel="noopener">20260305</a></td>
+<td data-label="증상">"내가 어떤 사람인지 모르겠어요"</td>
+<td data-label="처방"><strong>가치 확언</strong>: "나는 ○○을 중요하게 여기고 △△한 사람이 되고 싶다"를 적어 봅니다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=ToA-VSWXBl0" title="꾸준함을 만드는 방법은 따로 있어요" target="_blank" rel="noopener">▶ 260305</a></td>
 </tr>
 <tr>
-<td>"너무 무리했어요"</td>
-<td>내가 정한 기준이 <strong>견딜 수 있는 수준인지</strong> 확인하고 조정합니다. 방향은 그대로 두고 경로만 바꿔도 됩니다</td>
-<td><a class="src" href="https://www.youtube.com/watch?v=VT9NGanOC_E" title="완벽해지려다 자꾸 미루는 당신을 위한 솔루션" target="_blank" rel="noopener">20260226</a></td>
+<td data-label="증상">"너무 무리했어요"</td>
+<td data-label="처방">내가 정한 기준이 <strong>견딜 수 있는 수준인지</strong> 확인하고 조정합니다. 방향은 그대로 두고 경로만 바꿔도 됩니다</td>
+<td data-label="근거"><a class="src" href="https://www.youtube.com/watch?v=VT9NGanOC_E" title="완벽해지려다 자꾸 미루는 당신을 위한 솔루션" target="_blank" rel="noopener">▶ 260226</a></td>
 </tr>
 </tbody>
 </table></div>
 <blockquote>
-<p><strong>나다운 목표로 바꿔 말하기</strong>: "공부해야 하니까 한다"보다 "나는 한번 정한 건 해내는 사람이니까 한다"처럼, 목표를 내 정체성과 연결하면 꾸준함이 생깁니다. (<a class="src" href="https://www.youtube.com/watch?v=ToA-VSWXBl0" title="꾸준함을 만드는 방법은 따로 있어요" target="_blank" rel="noopener">20260305</a>)</p>
+<p><strong>나다운 목표로 바꿔 말하기</strong>: "공부해야 하니까 한다"보다 "나는 한번 정한 건 해내는 사람이니까 한다"처럼, 목표를 내 정체성과 연결하면 꾸준함이 생깁니다. (<a class="src" href="https://www.youtube.com/watch?v=ToA-VSWXBl0" title="꾸준함을 만드는 방법은 따로 있어요" target="_blank" rel="noopener">▶ 260305</a>)</p>
 </blockquote>
 <hr />
-<h2 id="6_1">6. 실행 도구</h2>
-<h3 id="6-1">6-1. 매일 체크리스트</h3>
-<pre><code>날짜: ___월 ___일   기상 __:__   취침 __:__   수면 __시간
-
-[ ] 기상 후 햇빛 쬐기
-[ ] 운동 (종류/시간: ____________)
-[ ] 공부 블록마다 시작 한 줄 계획 / 끝 한 줄 정리
-[ ] 책 덮고 설명하기(인출) ___회
-[ ] 간격 복습 (D+1 / D+7 / D+30 중 해당 페이지)
-[ ] 공부할 때 스마트폰은 다른 공간에
-[ ] 카페인 오후 4시 전까지
-[ ] 자기 전 회고 + 내일 시뮬레이션
-
-오늘 집중이 가장 잘된 시간·장소: ______________
-오늘 집중을 방해한 것: ______________
-</code></pre>
-<h3 id="6-2">6-2. 주간 결산표 (토요일 저녁)</h3>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>내용</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>이번 주 목표(한 가지)</td>
-<td></td>
-</tr>
-<tr>
-<td>체크리스트 달성률</td>
-<td>___ / 7일</td>
-</tr>
-<tr>
-<td>집중이 가장 잘된 조건(시간, 장소, 음악)</td>
-<td></td>
-</tr>
-<tr>
-<td>잘한 점 (스스로 인정해 주기)</td>
-<td></td>
-</tr>
-<tr>
-<td>아쉬운 점</td>
-<td></td>
-</tr>
-<tr>
-<td>다음 주에 바꿀 것 <strong>한 가지</strong></td>
-<td></td>
-</tr>
-<tr>
-<td>함께 점검한 사람 (친구, 부모님, 선생님)</td>
-<td></td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="6-3-1">6-3. 1주차 실험 기록표</h3>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>날짜</th>
-<th>기상 시각</th>
-<th>공부 장소</th>
-<th>공부한 시간대</th>
-<th>집중도(1~5)</th>
-<th>컨디션(1~5)</th>
-<th>메모</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table></div>
-<blockquote>
-<p>일주일 기록을 보면 <strong>나만의 골든타임과 장소</strong>가 보입니다. 이것이 남이 짜 준 시간표보다 정확합니다. (<a class="src" href="https://www.youtube.com/watch?v=QueORDGQlG8" title="2명의 뇌과학자가 말하는 최고의 하루를 만드는 법? | 서울대 뇌인지학과 이인아 교수" target="_blank" rel="noopener">20260108</a>)</p>
-</blockquote>
-<hr />
-<h2 id="7_1">7. 교사와 학부모께</h2>
+</section><section class="sec" id="s6"><h2><span class="n">✍️</span><span><small>PART 6</small>실행 도구</span></h2><p>종이 대신 <b>폰으로 바로</b> 기록해 보세요. 기록은 내 기기에만 저장돼요.</p>
+<div class="tiles">
+<a href="tools.html#daily"><span>✅</span><b>오늘 체크</b><small>8가지 습관 체크 · 수면 시간 계산</small></a>
+<a href="tools.html#review"><span>🔁</span><b>복습 일정</b><small>D+1 · D+7 · D+30 자동 예약</small></a>
+<a href="tools.html#exp"><span>🧪</span><b>1주차 실험</b><small>나만의 골든타임 찾기</small></a>
+<a href="tools.html#week"><span>📊</span><b>주간 결산</b><small>한 주 기록 자동 집계</small></a>
+</div></section><section class="sec" id="s7"><h2><span class="n">👩‍🏫</span><span><small>PART 7</small>교사와 학부모께</span></h2>
 <ul>
-<li><strong>부정적인 피드백은 효과가 없습니다.</strong> "그것밖에 못 해?"라는 말은 자신감과 학습에 쓸 인지 자원을 빼앗습니다. 조금이라도 잘한 것을 찾아 크게 인정해 주세요. (<a class="src" href="https://www.youtube.com/watch?v=it2SrTNsqTc" title="남들보다 효율적이고 즐겁게 공부하는 방법 | 자신의 잠재력을 찾는 법 | 스탠퍼드 부학장 폴킴 x 뇌과학자 장동선" target="_blank" rel="noopener">20240124</a>)</li>
-<li><strong>어려운 상황에 그냥 던져 놓지 마세요.</strong> 그러면 통제감이 아니라 자책감이 생깁니다. 학생이 스스로 실험하고 헤매면서 방법을 찾도록 <strong>믿고 기다려 주세요.</strong> (<a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">20261126</a>)</li>
-<li>숙제의 <strong>양</strong>은 이후 학업 능력과 거의 관계가 없었습니다. 중요한 것은 스스로 계획하고 조절하며 해내는 <strong>경험</strong>입니다. (<a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">20261126</a>)</li>
-<li><strong>"잠 줄여서 공부해"라는 말은 하지 말아 주세요.</strong> 수면 부족은 학습에 해롭고, 그 손상은 나중에 회복되지 않습니다. (<a class="src" href="https://www.youtube.com/watch?v=oGc9VmylgM0" title="뇌과학자가 추천하는 최적의 수면 습관 | 수면과 근육량, 수면과 운동, 수면과 남성호르몬" target="_blank" rel="noopener">20240723</a>)</li>
-<li>스마트폰을 무조건 빼앗기보다 학생의 일상에서 <strong>자율성, 유능감, 연결감</strong>을 채울 방법을 함께 찾아 주세요. (<a class="src" href="https://www.youtube.com/watch?v=bElYZLxhYpg" title="열심히 하는데 일은 왜 못할까? 뇌과학자가 알려주는 진짜 집중력 높이는 법" target="_blank" rel="noopener">20261112</a>)</li>
-<li>학생이 무언가를 시도하다 실수했을 때 질책하거나 다른 학생과 비교하면, 아예 시도하지 않는 학생이 됩니다. (<a class="src" href="https://www.youtube.com/watch?v=GS-VuhSi1i4" title="2명의 뇌과학자가 말하는 미루는 습관 끊어내는 법 | 서울대 뇌인지학과 이인아 교수" target="_blank" rel="noopener">20260115</a>)</li>
+<li><strong>부정적인 피드백은 효과가 없습니다.</strong> "그것밖에 못 해?"라는 말은 자신감과 학습에 쓸 인지 자원을 빼앗습니다. 조금이라도 잘한 것을 찾아 크게 인정해 주세요. (<a class="src" href="https://www.youtube.com/watch?v=it2SrTNsqTc" title="남들보다 효율적이고 즐겁게 공부하는 방법 | 자신의 잠재력을 찾는 법 | 스탠퍼드 부학장 폴킴 x 뇌과학자 장동선" target="_blank" rel="noopener">▶ 240124</a>)</li>
+<li><strong>어려운 상황에 그냥 던져 놓지 마세요.</strong> 그러면 통제감이 아니라 자책감이 생깁니다. 학생이 스스로 실험하고 헤매면서 방법을 찾도록 <strong>믿고 기다려 주세요.</strong> (<a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">▶ 261126</a>)</li>
+<li>숙제의 <strong>양</strong>은 이후 학업 능력과 거의 관계가 없었습니다. 중요한 것은 스스로 계획하고 조절하며 해내는 <strong>경험</strong>입니다. (<a class="src" href="https://www.youtube.com/watch?v=hefbZ0LNv-s" title="어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유" target="_blank" rel="noopener">▶ 261126</a>)</li>
+<li><strong>"잠 줄여서 공부해"라는 말은 하지 말아 주세요.</strong> 수면 부족은 학습에 해롭고, 그 손상은 나중에 회복되지 않습니다. (<a class="src" href="https://www.youtube.com/watch?v=oGc9VmylgM0" title="뇌과학자가 추천하는 최적의 수면 습관 | 수면과 근육량, 수면과 운동, 수면과 남성호르몬" target="_blank" rel="noopener">▶ 240723</a>)</li>
+<li>스마트폰을 무조건 빼앗기보다 학생의 일상에서 <strong>자율성, 유능감, 연결감</strong>을 채울 방법을 함께 찾아 주세요. (<a class="src" href="https://www.youtube.com/watch?v=bElYZLxhYpg" title="열심히 하는데 일은 왜 못할까? 뇌과학자가 알려주는 진짜 집중력 높이는 법" target="_blank" rel="noopener">▶ 261112</a>)</li>
+<li>학생이 무언가를 시도하다 실수했을 때 질책하거나 다른 학생과 비교하면, 아예 시도하지 않는 학생이 됩니다. (<a class="src" href="https://www.youtube.com/watch?v=GS-VuhSi1i4" title="2명의 뇌과학자가 말하는 미루는 습관 끊어내는 법 | 서울대 뇌인지학과 이인아 교수" target="_blank" rel="noopener">▶ 260115</a>)</li>
 </ul>
 <hr />
-<h2 id="8">8. 한 장 요약</h2>
+</section><section class="sec" id="s8"><h2><span class="n">📌</span><span><small>PART 8</small>한 장 요약</span></h2>
 <ol>
 <li><strong>정답 시간표는 없다.</strong> 1주차는 실험하고 기록한다.</li>
 <li><strong>환경이 습관을 만든다.</strong> 공부 자리를 정하고, 시야를 치우고, 폰은 다른 방에, 알림은 끈다.</li>
@@ -625,31 +595,39 @@ footer{color:var(--muted);font-size:13px;margin-top:48px}
 <li><strong>운동 직후에 공부</strong>하고, 운동은 잠들기 4시간 전까지.</li>
 <li><strong>목표는 한 가지.</strong> 쪼개고, 알리고, 매주 결산한다.</li>
 <li><strong>의욕은 시작한 뒤에 온다.</strong> 일단 5분.</li>
-</ol>
-<section class="sources"><h2 id="sources">출처 영상 (장동선의 궁금한 뇌)</h2><ol><li><a href="https://www.youtube.com/watch?v=piJFSBkP4Bg" target="_blank" rel="noopener"><b>20201010</b> 멍청하고 나태해진 뇌는 왜 그럴까 - 극복은? | 뇌과학박사 장동선</a></li>
-<li><a href="https://www.youtube.com/watch?v=jlIrEkLRfCA" target="_blank" rel="noopener"><b>20201216</b> 장동선 박사의 공부법 | 내 뇌의 공부 유형 찾기 | 공부하는 뇌</a></li>
-<li><a href="https://www.youtube.com/watch?v=8OjzXyCKVjo" target="_blank" rel="noopener"><b>20210602</b> 놀줄 아는 사람이 공부도 잘하는 과학적인 이유! | 놀이의 뇌과학, 자녀 교육, 자기계발</a></li>
-<li><a href="https://www.youtube.com/watch?v=pCvxutpn8g8" target="_blank" rel="noopener"><b>20230918</b> 아침형 인간 강요하는 사회, ‘미라클 모닝’보다 중요한 것 [수면의 뇌과학]</a></li>
-<li><a href="https://www.youtube.com/watch?v=FIQXUO1mIkI" target="_blank" rel="noopener"><b>20231102</b> 20만 기념 뇌과학 궁금증들 총정리 | 쇼츠와 팝콘 브레인, 심리 결핍과 식욕, 좁은 시야를 넓히는 법, 무대 공포증, 삶의 기둥</a></li>
-<li><a href="https://www.youtube.com/watch?v=KjY6OPRbht0" target="_blank" rel="noopener"><b>20240111</b> ⭐️ 프로 작심삼일러 필수 시청! | 새로운 습관을 만드는 법 | 루틴의 과학</a></li>
-<li><a href="https://www.youtube.com/watch?v=4PorxdP_ylU" target="_blank" rel="noopener"><b>20240118</b> 뇌과학자가 추천하는 최적의 운동-학습 루틴 | 1분 운동법, 아침 운동 vs 저녁 운동, 운동과 집중력&amp;학습 능력</a></li>
-<li><a href="https://www.youtube.com/watch?v=it2SrTNsqTc" target="_blank" rel="noopener"><b>20240124</b> 남들보다 효율적이고 즐겁게 공부하는 방법 | 자신의 잠재력을 찾는 법 | 스탠퍼드 부학장 폴킴 x 뇌과학자 장동선</a></li>
-<li><a href="https://www.youtube.com/watch?v=m0_hsEns5Ac" target="_blank" rel="noopener"><b>20240404</b> 인간의 기억에 관한 아주 신비로운 뇌과학적인 비밀들 | 기억력과 학습효과 높이는 법</a></li>
-<li><a href="https://www.youtube.com/watch?v=L8XBnAZlf7Q" target="_blank" rel="noopener"><b>20240429</b> 뇌과학자가 추천하는 외국어 공부법 | 언어를 배우는 가장 좋은 시기, 지능과 외국어의 상관관계</a></li>
-<li><a href="https://www.youtube.com/watch?v=BpdyQSkuKjg" target="_blank" rel="noopener"><b>20240604</b> 뇌과학자는 이렇게 공부하고 집중합니다 | 집중력 높이는 운동, 집중력 루틴</a></li>
-<li><a href="https://www.youtube.com/watch?v=oGc9VmylgM0" target="_blank" rel="noopener"><b>20240723</b> 뇌과학자가 추천하는 최적의 수면 습관 | 수면과 근육량, 수면과 운동, 수면과 남성호르몬</a></li>
-<li><a href="https://www.youtube.com/watch?v=KXd1tNIWuAI" target="_blank" rel="noopener"><b>20250106</b> 실천할 수 밖에 없는 목표 설정과 실행법 | 목표 달성의 뇌과학</a></li>
-<li><a href="https://www.youtube.com/watch?v=9uos2eMwUbg" target="_blank" rel="noopener"><b>20250410</b> 일단 시작하고 행동해야 뇌가 바뀝니다 | 행동의 뇌과학</a></li>
-<li><a href="https://www.youtube.com/watch?v=AYzVkjG-W-U" target="_blank" rel="noopener"><b>20250724</b> 챗GPT 이렇게 쓰면 뇌 기능이 저하됩니다</a></li>
-<li><a href="https://www.youtube.com/watch?v=30_n7r2HyAk" target="_blank" rel="noopener"><b>20250814</b> 뇌과학자가 말하는 최적의 운동 &amp; 수면 루틴</a></li>
-<li><a href="https://www.youtube.com/watch?v=MgHLOutVGZ8" target="_blank" rel="noopener"><b>20250923</b> 뇌는 영상 2배속 시청을 할 때 어떤 상태일까?</a></li>
-<li><a href="https://www.youtube.com/watch?v=NTIJMiFkF1U" target="_blank" rel="noopener"><b>20251016</b> 뇌를 효율적으로 이용하세요</a></li>
-<li><a href="https://www.youtube.com/watch?v=l1k2banVxBM" target="_blank" rel="noopener"><b>20251230</b> 인생이 바뀌는 환경을 셋업하는 뇌과학적 방법</a></li>
-<li><a href="https://www.youtube.com/watch?v=QueORDGQlG8" target="_blank" rel="noopener"><b>20260108</b> 2명의 뇌과학자가 말하는 최고의 하루를 만드는 법? | 서울대 뇌인지학과 이인아 교수</a></li>
-<li><a href="https://www.youtube.com/watch?v=GS-VuhSi1i4" target="_blank" rel="noopener"><b>20260115</b> 2명의 뇌과학자가 말하는 미루는 습관 끊어내는 법 | 서울대 뇌인지학과 이인아 교수</a></li>
-<li><a href="https://www.youtube.com/watch?v=VT9NGanOC_E" target="_blank" rel="noopener"><b>20260226</b> 완벽해지려다 자꾸 미루는 당신을 위한 솔루션</a></li>
-<li><a href="https://www.youtube.com/watch?v=ToA-VSWXBl0" target="_blank" rel="noopener"><b>20260305</b> 꾸준함을 만드는 방법은 따로 있어요</a></li>
-<li><a href="https://www.youtube.com/watch?v=bElYZLxhYpg" target="_blank" rel="noopener"><b>20261112</b> 열심히 하는데 일은 왜 못할까? 뇌과학자가 알려주는 진짜 집중력 높이는 법</a></li>
-<li><a href="https://www.youtube.com/watch?v=hefbZ0LNv-s" target="_blank" rel="noopener"><b>20261126</b> 어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유</a></li></ol></section>
-<footer>유튜브 채널 「장동선의 궁금한 뇌」 영상의 자동 자막을 바탕으로 정리한 학습 자료입니다. 자막 특성상 수치·고유명사에 오류가 있을 수 있으니 인용 시 원 영상과 논문을 확인하세요.</footer>
-</main></body></html>
+</ol></section>
+<details><summary>📺 출처 영상 25편 (장동선의 궁금한 뇌)</summary><ol><li><a href="https://www.youtube.com/watch?v=piJFSBkP4Bg" target="_blank" rel="noopener"><b>201010</b> 멍청하고 나태해진 뇌는 왜 그럴까 - 극복은? | 뇌과학박사 장동선</a></li>
+<li><a href="https://www.youtube.com/watch?v=jlIrEkLRfCA" target="_blank" rel="noopener"><b>201216</b> 장동선 박사의 공부법 | 내 뇌의 공부 유형 찾기 | 공부하는 뇌</a></li>
+<li><a href="https://www.youtube.com/watch?v=8OjzXyCKVjo" target="_blank" rel="noopener"><b>210602</b> 놀줄 아는 사람이 공부도 잘하는 과학적인 이유! | 놀이의 뇌과학, 자녀 교육, 자기계발</a></li>
+<li><a href="https://www.youtube.com/watch?v=pCvxutpn8g8" target="_blank" rel="noopener"><b>230918</b> 아침형 인간 강요하는 사회, ‘미라클 모닝’보다 중요한 것 [수면의 뇌과학]</a></li>
+<li><a href="https://www.youtube.com/watch?v=FIQXUO1mIkI" target="_blank" rel="noopener"><b>231102</b> 20만 기념 뇌과학 궁금증들 총정리 | 쇼츠와 팝콘 브레인, 심리 결핍과 식욕, 좁은 시야를 넓히는 법, 무대 공포증, 삶의 기둥</a></li>
+<li><a href="https://www.youtube.com/watch?v=KjY6OPRbht0" target="_blank" rel="noopener"><b>240111</b> ⭐️ 프로 작심삼일러 필수 시청! | 새로운 습관을 만드는 법 | 루틴의 과학</a></li>
+<li><a href="https://www.youtube.com/watch?v=4PorxdP_ylU" target="_blank" rel="noopener"><b>240118</b> 뇌과학자가 추천하는 최적의 운동-학습 루틴 | 1분 운동법, 아침 운동 vs 저녁 운동, 운동과 집중력&amp;학습 능력</a></li>
+<li><a href="https://www.youtube.com/watch?v=it2SrTNsqTc" target="_blank" rel="noopener"><b>240124</b> 남들보다 효율적이고 즐겁게 공부하는 방법 | 자신의 잠재력을 찾는 법 | 스탠퍼드 부학장 폴킴 x 뇌과학자 장동선</a></li>
+<li><a href="https://www.youtube.com/watch?v=m0_hsEns5Ac" target="_blank" rel="noopener"><b>240404</b> 인간의 기억에 관한 아주 신비로운 뇌과학적인 비밀들 | 기억력과 학습효과 높이는 법</a></li>
+<li><a href="https://www.youtube.com/watch?v=L8XBnAZlf7Q" target="_blank" rel="noopener"><b>240429</b> 뇌과학자가 추천하는 외국어 공부법 | 언어를 배우는 가장 좋은 시기, 지능과 외국어의 상관관계</a></li>
+<li><a href="https://www.youtube.com/watch?v=BpdyQSkuKjg" target="_blank" rel="noopener"><b>240604</b> 뇌과학자는 이렇게 공부하고 집중합니다 | 집중력 높이는 운동, 집중력 루틴</a></li>
+<li><a href="https://www.youtube.com/watch?v=oGc9VmylgM0" target="_blank" rel="noopener"><b>240723</b> 뇌과학자가 추천하는 최적의 수면 습관 | 수면과 근육량, 수면과 운동, 수면과 남성호르몬</a></li>
+<li><a href="https://www.youtube.com/watch?v=KXd1tNIWuAI" target="_blank" rel="noopener"><b>250106</b> 실천할 수 밖에 없는 목표 설정과 실행법 | 목표 달성의 뇌과학</a></li>
+<li><a href="https://www.youtube.com/watch?v=9uos2eMwUbg" target="_blank" rel="noopener"><b>250410</b> 일단 시작하고 행동해야 뇌가 바뀝니다 | 행동의 뇌과학</a></li>
+<li><a href="https://www.youtube.com/watch?v=AYzVkjG-W-U" target="_blank" rel="noopener"><b>250724</b> 챗GPT 이렇게 쓰면 뇌 기능이 저하됩니다</a></li>
+<li><a href="https://www.youtube.com/watch?v=30_n7r2HyAk" target="_blank" rel="noopener"><b>250814</b> 뇌과학자가 말하는 최적의 운동 &amp; 수면 루틴</a></li>
+<li><a href="https://www.youtube.com/watch?v=MgHLOutVGZ8" target="_blank" rel="noopener"><b>250923</b> 뇌는 영상 2배속 시청을 할 때 어떤 상태일까?</a></li>
+<li><a href="https://www.youtube.com/watch?v=NTIJMiFkF1U" target="_blank" rel="noopener"><b>251016</b> 뇌를 효율적으로 이용하세요</a></li>
+<li><a href="https://www.youtube.com/watch?v=l1k2banVxBM" target="_blank" rel="noopener"><b>251230</b> 인생이 바뀌는 환경을 셋업하는 뇌과학적 방법</a></li>
+<li><a href="https://www.youtube.com/watch?v=QueORDGQlG8" target="_blank" rel="noopener"><b>260108</b> 2명의 뇌과학자가 말하는 최고의 하루를 만드는 법? | 서울대 뇌인지학과 이인아 교수</a></li>
+<li><a href="https://www.youtube.com/watch?v=GS-VuhSi1i4" target="_blank" rel="noopener"><b>260115</b> 2명의 뇌과학자가 말하는 미루는 습관 끊어내는 법 | 서울대 뇌인지학과 이인아 교수</a></li>
+<li><a href="https://www.youtube.com/watch?v=VT9NGanOC_E" target="_blank" rel="noopener"><b>260226</b> 완벽해지려다 자꾸 미루는 당신을 위한 솔루션</a></li>
+<li><a href="https://www.youtube.com/watch?v=ToA-VSWXBl0" target="_blank" rel="noopener"><b>260305</b> 꾸준함을 만드는 방법은 따로 있어요</a></li>
+<li><a href="https://www.youtube.com/watch?v=bElYZLxhYpg" target="_blank" rel="noopener"><b>261112</b> 열심히 하는데 일은 왜 못할까? 뇌과학자가 알려주는 진짜 집중력 높이는 법</a></li>
+<li><a href="https://www.youtube.com/watch?v=hefbZ0LNv-s" target="_blank" rel="noopener"><b>261126</b> 어릴 때 누가 알려줬더라면… 내가 집중을 못했던 진짜 이유</a></li></ol></details>
+<footer>유튜브 채널 「장동선의 궁금한 뇌」 영상의 자동 자막을 바탕으로 정리한 학습 자료입니다. 자막 특성상 수치·고유명사에 오류가 있을 수 있으니 인용할 때는 원 영상과 논문을 확인하세요.</footer>
+</main>
+<div class="fab"><a class="tool" href="tools.html" aria-label="실행 도구">✍️</a><a class="top" href="#" aria-label="맨 위로">↑</a></div>
+<script>
+const prog=document.getElementById('prog'),chips=[...document.querySelectorAll('.chips a')];
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){chips.forEach(c=>{const on=c.hash==='#'+e.target.id;c.classList.toggle('on',on);if(on)c.scrollIntoView({inline:'center',block:'nearest'})})}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('.sec').forEach(s=>io.observe(s));
+</script>
+</body></html>
