@@ -48,6 +48,7 @@ hr{display:none}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .tiles a{display:block;padding:16px;border-radius:18px;background:var(--soft);color:var(--fg);text-decoration:none;transition:transform .15s}
 .tiles a:hover{transform:translateY(-2px)}
+.tiles a:last-child:nth-child(odd){grid-column:span 2}
 .tiles span{font-size:28px;display:block}.tiles b{display:block;font-size:17px;margin-top:4px}.tiles small{color:var(--muted);font-size:13px;line-height:1.5;display:block}
 #s8 ol{list-style:none;padding:0;counter-reset:k;display:grid;gap:8px}
 #s8 li{counter-increment:k;display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:12px 14px;margin:0}
@@ -570,6 +571,7 @@ footer{color:var(--muted);font-size:13px;margin:24px 4px;line-height:1.6}
 </section><section class="sec" id="s6"><h2><span class="n">✍️</span><span><small>PART 6</small>실행 도구</span></h2><p>종이 대신 <b>폰으로 바로</b> 기록해 보세요. 기록은 내 기기에만 저장돼요.</p>
 <div class="tiles">
 <a href="tools.html#daily"><span>✅</span><b>오늘 체크</b><small>8가지 습관 체크 · 수면 시간 계산</small></a>
+<a href="tools.html#subj"><span>📚</span><b>과목 계획</b><small>과목별 목표 · 공부 시간 · 오늘 순서 추천</small></a>
 <a href="tools.html#review"><span>🔁</span><b>복습 일정</b><small>D+1 · D+7 · D+30 자동 예약</small></a>
 <a href="tools.html#exp"><span>🧪</span><b>1주차 실험</b><small>나만의 골든타임 찾기</small></a>
 <a href="tools.html#week"><span>📊</span><b>주간 결산</b><small>한 주 기록 자동 집계</small></a>

@@ -116,7 +116,28 @@ section{display:none}section.on{display:block;animation:in .25s ease}
 .stat b{font-size:26px;font-weight:900}
 /* 하단 탭 */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-.tabbar-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tabbar-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+/* 과목 */
+.sj{border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
+.sj.core{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box}
+.sj .h{display:flex;align-items:center;gap:8px}
+.sj .h b{font-size:18px}
+.sj .grp{font-size:12px;font-weight:700;color:var(--muted);background:var(--soft);padding:2px 8px;border-radius:8px}
+.star{background:none;border:0;font-size:22px;cursor:pointer;padding:0;filter:grayscale(1);opacity:.4;line-height:1}
+.sj.core .star{filter:none;opacity:1}
+.sj .goal{margin-top:8px;padding:8px 10px;font-size:15px}
+.sj .prog{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin:10px 0 4px}
+.sj .prog span{color:var(--muted);font-weight:600}
+.track{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}
+.track i{display:block;height:100%;border-radius:6px;background:var(--grad);transition:width .3s}
+.sj .acts{margin-top:10px;gap:6px}
+.sj .acts .btn{flex:1;padding:9px 6px;font-size:14px}
+.tgt{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);font-weight:600;margin-left:auto;white-space:nowrap}
+.tgt input{width:3.6em;padding:4px 6px;text-align:center;font-size:14px}
+.order{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.order .o{background:var(--soft);border-radius:12px;padding:7px 12px;font-weight:800;font-size:15px}
+.order .o.c{background:var(--grad);color:#fff}
+.order .arr{color:var(--muted);font-weight:700}
 .tabbar button{font:inherit;background:none;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0;font-size:12px;font-weight:700;cursor:pointer;border-radius:12px}
 .tabbar button span{font-size:22px;filter:grayscale(1);opacity:.6;transition:.15s}
 .tabbar button[aria-selected=true]{color:var(--fg)}
@@ -198,6 +219,30 @@ footer{color:var(--muted);font-size:12.5px;margin:8px 4px 0;line-height:1.6}
     </div>
   </section>
 
+  <!-- 과목 계획 -->
+  <section id="t-subj">
+    <div class="card">
+      <h2>🗺️ 오늘 공부 순서 추천</h2>
+      <div id="s-order"></div>
+    </div>
+    <div class="card">
+      <h2>📚 내 과목 <span class="r" id="s-week"></span></h2>
+      <div id="s-list"></div>
+      <p class="hint">⭐ = 방학 <b>핵심 과목</b>(딱 하나). 목표가 여러 개면 효율이 40% 가까이 떨어져요. 나머지 과목은 '유지'만 해도 충분해요.</p>
+    </div>
+    <div class="card">
+      <h2>➕ 과목 추가</h2>
+      <div class="grid">
+        <div><label class="l" for="s-name">과목</label><input id="s-name" list="s-names" placeholder="예: 수학Ⅱ"><datalist id="s-names"></datalist></div>
+        <div><label class="l" for="s-group">분류</label><select id="s-group"></select></div>
+      </div>
+      <label class="l" for="s-goal">방학 목표 (구체적으로)</label><input id="s-goal" placeholder="예: 미분 단원 개념 + 기본 문제 끝내기">
+      <label class="l" for="s-target">일주일 목표 시간</label><input type="number" id="s-target" min="0.5" max="60" step="0.5" value="5" inputmode="decimal">
+      <button class="btn wide" id="s-add">과목 추가</button>
+      <p class="hint">학교 <b>평가계획</b>(학교알리미·학교 홈페이지)과 다음 학기 <b>선택과목</b>을 보고, 약한 단원 위주로 목표를 정해 보세요.</p>
+    </div>
+  </section>
+
   <!-- 복습 일정 -->
   <section id="t-review">
     <div class="card">
@@ -251,6 +296,10 @@ footer{color:var(--muted);font-size:12.5px;margin:8px 4px 0;line-height:1.6}
       <div class="week7" id="w-dots" style="margin-top:14px"></div>
     </div>
     <div class="card">
+      <h2>📚 과목별 공부 시간 <span class="r" id="w-subj-total"></span></h2>
+      <div class="bars" id="w-subj"></div>
+    </div>
+    <div class="card">
       <h2>✍️ 돌아보기</h2>
       <label class="l" for="w-goal">🎯 이번 주 목표 (한 가지만)</label><input id="w-goal" data-w="goal">
       <label class="l" for="w-cond">⚡ 집중이 가장 잘된 조건 (시간·장소·음악)</label><input id="w-cond" data-w="cond">
@@ -275,6 +324,7 @@ footer{color:var(--muted);font-size:12.5px;margin:8px 4px 0;line-height:1.6}
 
 <nav class="tabbar" role="tablist"><div class="tabbar-in">
   <button role="tab" data-t="daily" aria-selected="true"><span>✅</span>오늘</button>
+  <button role="tab" data-t="subj"><span>📚</span>과목</button>
   <button role="tab" data-t="review"><span>🔁</span>복습</button>
   <button role="tab" data-t="exp"><span>🧪</span>실험</button>
   <button role="tab" data-t="week"><span>📊</span>결산</button>
@@ -317,11 +367,33 @@ function streakOf(days, todayIso) {
   return n;
 }
 const hm = h => `${Math.floor(h)}시간${Math.round(h % 1 * 60) ? ' ' + Math.round(h % 1 * 60) + '분' : ''}`;
+// 과목: 같은 분류끼리는 내용이 섞여 간섭이 생기므로(제언 5) 연달아 두지 않는다
+const GROUPS = ['국어', '수학', '외국어', '사회탐구', '과학탐구', '기타'];
+const NAME2GROUP = { 국어: '국어', 문학: '국어', 독서: '국어', 화법: '국어', 작문: '국어', 언어: '국어', 수학: '수학', 미적분: '수학', 확률: '수학', 기하: '수학', 영어: '외국어', 일본어: '외국어', 중국어: '외국어', 독일어: '외국어', 프랑스어: '외국어', 스페인어: '외국어', 한문: '외국어', 사회: '사회탐구', 한국사: '사회탐구', 역사: '사회탐구', 세계사: '사회탐구', 지리: '사회탐구', 윤리: '사회탐구', 정치: '사회탐구', 경제: '사회탐구', 법: '사회탐구', 과학: '과학탐구', 물리: '과학탐구', 화학: '과학탐구', 생명: '과학탐구', 지구: '과학탐구' };
+const guessGroup = name => Object.entries(NAME2GROUP).find(([k]) => name.includes(k))?.[1] || '기타';
+// 같은 밀리초에 두 번 만들어도 겹치지 않는 id (기존 기록의 id와도 안 겹치게 최댓값 이후로)
+let lastId = 0;
+const uid = () => (lastId = Math.max(lastId + 1, Date.now(), ...S.subjects.map(x => x.id + 1), ...S.reviews.map(x => x.id + 1)));
+const fmtMin = m => m < 60 ? `${m}분` : hm(m / 60);
+const weekMin = (sj, mon) => [...Array(7)].reduce((a, _, i) => a + (sj.log?.[addDays(mon, i)] || 0), 0);
+// 핵심 과목 먼저, 그다음 '남은 시간이 많은 순'이되 직전과 같은 분류는 피한다
+function suggestOrder(subjects, mon) {
+  const left = subjects.map(s => ({ s, rem: s.target * 60 - weekMin(s, mon) })).filter(x => x.rem > 0);
+  const out = [], core = left.find(x => x.s.core);
+  if (core) { out.push(core.s); left.splice(left.indexOf(core), 1); }
+  left.sort((a, b) => b.rem - a.rem);
+  while (left.length) {
+    const last = out[out.length - 1]?.group;
+    const i = Math.max(0, left.findIndex(x => x.s.group !== last));
+    out.push(left.splice(i, 1)[0].s);
+  }
+  return out;
+}
 
 // ---- 저장 ----
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { S = {}; }
-S.days ??= {}; S.reviews ??= []; S.exp ??= []; S.weeks ??= {};
+S.days ??= {}; S.reviews ??= []; S.exp ??= []; S.weeks ??= {}; S.subjects ??= [];
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 const today = iso(new Date());
 const $ = id => document.getElementById(id);
@@ -340,7 +412,7 @@ $('today-label').textContent = `${d0.getMonth() + 1}월 ${d0.getDate()}일 ${DOW
 
 // ---- 탭 ----
 function show(t) {
-  if (!['daily', 'review', 'exp', 'week'].includes(t)) t = 'daily';
+  if (!['daily', 'subj', 'review', 'exp', 'week'].includes(t)) t = 'daily';
   document.querySelectorAll('.tabbar button').forEach(x => x.setAttribute('aria-selected', x.dataset.t === t));
   document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === 't-' + t));
   render();
@@ -397,12 +469,75 @@ function rings(start, mark) {
   }).join('');
 }
 
+// ---- 과목 계획 ----
+$('s-group').innerHTML = GROUPS.map(g => `<option>${g}</option>`).join('');
+$('s-names').innerHTML = ['국어', '수학', '영어', '한국사', '통합사회', '통합과학', '수학Ⅰ', '수학Ⅱ', '미적분', '확률과 통계', '물리학', '화학', '생명과학', '지구과학', '일본어', '중국어'].map(n => `<option value="${n}">`).join('');
+$('s-name').oninput = () => { $('s-group').value = guessGroup($('s-name').value); };
+$('s-add').onclick = () => {
+  const name = $('s-name').value.trim(); if (!name) { toast('과목 이름을 적어 주세요'); return $('s-name').focus(); }
+  const target = Math.max(0.5, +$('s-target').value || 5);
+  S.subjects.push({ id: uid(), name, group: $('s-group').value, goal: $('s-goal').value.trim(), target, core: !S.subjects.some(s => s.core), log: {} });
+  save(); $('s-name').value = ''; $('s-goal').value = ''; renderSubj();
+  toast(S.subjects.length === 1 ? `${name}이(가) ⭐ 핵심 과목이 됐어요` : `${name} 추가 ✓`);
+};
+$('s-list').addEventListener('input', e => {
+  const sj = S.subjects.find(s => s.id == e.target.closest('.sj')?.dataset.id); if (!sj) return;
+  if (e.target.dataset.k === 'goal') sj.goal = e.target.value;
+  if (e.target.dataset.k === 'target') { sj.target = Math.max(0.5, +e.target.value || 0.5); save(); renderSubj(e.target); return; }
+  save();
+});
+$('s-list').addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const sj = S.subjects.find(s => s.id == b.closest('.sj').dataset.id), a = b.dataset.a;
+  if (a === 'core') { S.subjects.forEach(s => s.core = s === sj); toast(`핵심 과목은 하나만! 이번 방학엔 ${sj.name}에 집중 ⭐`); }
+  if (a === 'add') {
+    const before = weekMin(sj, monday(today)) >= sj.target * 60;
+    sj.log[today] = Math.max(0, (sj.log[today] || 0) + +b.dataset.m);
+    if (!before && weekMin(sj, monday(today)) >= sj.target * 60) { confetti(); toast(`${sj.name} 이번 주 목표 달성! 🎉`); }
+  }
+  if (a === 'unit') {
+    const unit = prompt(`${sj.name}: 오늘 끝낸 단원이나 내용은?`, ''); if (!unit?.trim()) return;
+    S.reviews.push({ id: uid(), topic: `${sj.name} · ${unit.trim()}`, date: today, done: {} });
+    toast('복습 예약 완료! 🔁 복습 탭에서 D+1부터 알려 줄게요');
+  }
+  if (a === 'del' && !confirm(`${sj.name} 과목을 지울까요? (공부 시간 기록도 지워져요)`)) return;
+  if (a === 'del') { S.subjects = S.subjects.filter(s => s !== sj); if (sj.core && S.subjects[0]) S.subjects[0].core = true; }
+  save(); render();
+});
+function bestSlot() {
+  if (S.exp.length < 3) return null;
+  const g = groupAvg(e => e.slot); return g.length > 1 ? g[0][0] : null;
+}
+function renderSubj(keepFocus) {
+  const mon = monday(today), list = S.subjects;
+  const tot = list.reduce((a, s) => a + weekMin(s, mon), 0), tgt = list.reduce((a, s) => a + s.target * 60, 0);
+  $('s-week').textContent = list.length ? `이번 주 ${(tot / 60).toFixed(1)} / ${(tgt / 60).toFixed(1)}h` : '';
+  const ord = suggestOrder(list, mon), slot = bestSlot();
+  $('s-order').innerHTML = !list.length ? '<div class="empty"><span>📚</span>아래에서 과목을 추가하면 순서를 추천해 줘요.</div>'
+    : !ord.length ? '<div class="empty"><span>🎉</span>이번 주 목표 시간을 모두 채웠어요!</div>'
+    : `<div class="order">${ord.map((s, i) => `${i ? '<span class="arr">→</span>' : ''}<span class="o ${s.core ? 'c' : ''}">${s.core ? '⭐ ' : ''}${esc(s.name)}</span>`).join('')}</div>
+       <p class="hint">${slot ? `🧪 실험 결과 <b>${slot}</b>에 집중이 가장 잘됐어요. 첫 과목을 이때 하세요. ` : ''}비슷한 과목은 연달아 두지 않았어요(내용이 섞여 헷갈림). 한 블록에는 한 과목만!</p>`;
+  if (keepFocus) return; // 목표 시간 입력 중에는 카드 다시 그리지 않음
+  $('s-list').innerHTML = list.length ? list.map(s => {
+    const m = weekMin(s, mon), p = Math.min(100, m / (s.target * 60) * 100);
+    return `<div class="sj ${s.core ? 'core' : ''}" data-id="${s.id}">
+      <div class="h"><button class="star" data-a="core" aria-label="핵심 과목으로">⭐</button><b>${esc(s.name)}</b><span class="grp">${esc(s.group)}</span>
+        <label class="tgt">주 <input type="number" data-k="target" min="0.5" step="0.5" value="${s.target}" aria-label="일주일 목표 시간">h</label>
+        <button class="x-del" data-a="del" aria-label="과목 삭제">×</button></div>
+      <input class="goal" data-k="goal" value="${esc(s.goal)}" placeholder="방학 목표를 적어 보세요" aria-label="${esc(s.name)} 목표">
+      <div class="prog"><b>이번 주 ${fmtMin(m)}</b><span>오늘 ${fmtMin(s.log?.[today] || 0)} · 목표 ${s.target}시간</span></div>
+      <div class="track"><i style="width:${p}%"></i></div>
+      <div class="acts"><button class="btn ghost" data-a="add" data-m="-30">−30분</button><button class="btn" data-a="add" data-m="30">+30분</button><button class="btn" data-a="add" data-m="60">+1시간</button><button class="btn ghost" data-a="unit">✓ 단원 끝</button></div>
+    </div>`;
+  }).join('') : '<div class="empty">아직 과목이 없어요.</div>';
+}
+
 // ---- 복습 일정 ----
 $('r-date').value = today;
 $('r-add').onclick = () => {
   const topic = $('r-topic').value.trim(); if (!topic) { toast('무엇을 공부했는지 적어 주세요'); return $('r-topic').focus(); }
   const date = $('r-date').value || today;
-  S.reviews.push({ id: Date.now(), topic, date, done: {} });
+  S.reviews.push({ id: uid(), topic, date, done: {} });
   save(); $('r-topic').value = ''; renderReview();
   toast(`예약 완료! ${GAPS.map(g => md(addDays(date, g))).join(' · ')}에 알려 줄게요`);
 };
@@ -491,6 +626,12 @@ function renderWeek() {
   for (const r of S.reviews) for (const g of GAPS) { const due = addDays(r.date, g); if (due >= mon && due <= sun) { tot++; if (r.done[g]) n++; } }
   $('w-rev').textContent = tot ? `${n}/${tot}` : '-';
   $('w-dots').innerHTML = rings(mon, today);
+  const sm = S.subjects.map(s => [s, weekMin(s, mon)]);
+  $('w-subj-total').textContent = sm.length ? `총 ${hm(sm.reduce((a, [, m]) => a + m, 0) / 60)}` : '';
+  $('w-subj').innerHTML = sm.length ? sm.map(([s, m]) =>
+    `<div class="bar ${s.core ? 'best' : ''}"><span>${s.core ? '⭐ ' : ''}${esc(s.name)}</span><i><em style="width:${Math.min(100, m / (s.target * 60) * 100)}%"></em></i><span class="v">${(m / 60).toFixed(1)}h</span></div>`).join('')
+    + '<p class="hint">막대가 끝까지 차면 그 과목의 주간 목표 시간을 채운 거예요.</p>'
+    : '<div class="empty">📚 과목 탭에서 과목을 추가하면 여기에 모여요.</div>';
 }
 
 // ---- 백업 ----
@@ -504,7 +645,7 @@ $('f-import').onchange = async e => {
   try {
     const d = JSON.parse(await e.target.files[0].text());
     if (!d.days || !Array.isArray(d.reviews)) throw 0;
-    if (confirm('지금 기기의 기록을 백업 파일 내용으로 바꿀까요?')) { S = d; S.exp ??= []; S.weeks ??= {}; save(); render(); toast('백업을 불러왔어요 ✓'); }
+    if (confirm('지금 기기의 기록을 백업 파일 내용으로 바꿀까요?')) { S = d; S.exp ??= []; S.weeks ??= {}; S.subjects ??= []; save(); render(); toast('백업을 불러왔어요 ✓'); }
   } catch { alert('올바른 백업 파일이 아닙니다.'); }
   e.target.value = '';
 };
@@ -549,7 +690,7 @@ $('a2hs-install').onclick = async () => {
   if (outcome === 'accepted') $('a2hs').hidden = true;
 };
 
-function render() { renderDaily(); renderReview(); renderExp(); renderWeek(); }
+function render() { renderDaily(); renderSubj(); renderReview(); renderExp(); renderWeek(); }
 addEventListener('hashchange', () => show(location.hash.slice(1)));
 show(location.hash.slice(1));
 
