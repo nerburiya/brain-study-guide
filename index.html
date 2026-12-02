@@ -627,7 +627,8 @@ footer{color:var(--muted);font-size:13px;margin:24px 4px;line-height:1.6}
 <script>
 const prog=document.getElementById('prog'),chips=[...document.querySelectorAll('.chips a')];
 addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-innerHeight)*100)+'%'},{passive:true});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){chips.forEach(c=>{const on=c.hash==='#'+e.target.id;c.classList.toggle('on',on);if(on)c.scrollIntoView({inline:'center',block:'nearest'})})}}),{rootMargin:'-45% 0px -50% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){chips.forEach(c=>{const on=c.hash==='#'+e.target.id;c.classList.toggle('on',on);if(on){const bar=c.parentElement;bar.scrollLeft=c.offsetLeft-(bar.clientWidth-c.offsetWidth)/2}})}}),{rootMargin:'-45% 0px -50% 0px'});
+// 주의: c.scrollIntoView()나 smooth scrollTo는 (특히 모바일에서) 페이지 스크롤을 취소·되돌리므로 즉시 scrollLeft만 쓴다
 document.querySelectorAll('.sec').forEach(s=>io.observe(s));
 </script>
 </body></html>
