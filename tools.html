@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>방학 공부 실행 도구</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#2f6f5e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="공부 도구">
 <style>
 :root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5b6470;--line:#e6e2d9;--accent:#2f6f5e;--accent-bg:#e8f2ee;--card:#fff;--warn:#b5562c}
 @media (prefers-color-scheme:dark){:root{--bg:#16181b;--fg:#e7e9ec;--muted:#9aa3ad;--line:#2c3036;--accent:#7cc4ad;--accent-bg:#1e2a26;--card:#1d2024;--warn:#e58f63}}
@@ -46,11 +53,27 @@ th{color:var(--muted);font-weight:600}
 .best{background:var(--accent-bg);font-weight:700}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
 footer{color:var(--muted);font-size:13px;margin-top:16px}
+.notice{border:2px solid var(--warn);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--card)}
+.notice.info{border-color:var(--accent)}
+.notice b.t{display:block;font-size:17px;margin-bottom:4px}
+.notice ol{margin:6px 0 10px;padding-left:20px}
+.notice .acts{display:flex;gap:8px;flex-wrap:wrap}
 @media print{.tabs,.tools,.btn,header p{display:none}section{display:block!important}body{background:#fff;color:#000}}
 </style></head>
 <body><main>
 <header>
   <h1>방학 공부 실행 도구</h1>
+  <div id="inapp" class="notice" hidden>
+    <b class="t">⚠️ 앱 안의 브라우저로 열려 있어요</b>
+    여기서 쓰면 기록이 따로 저장되고, 캐시 정리 때 사라질 수 있어요. <b>크롬이나 사파리로 열어 주세요.</b>
+    <p class="acts" style="margin:10px 0 0"><button class="btn" id="inapp-open">외부 브라우저로 열기</button><button class="btn ghost" id="inapp-copy">주소 복사</button></p>
+    <p class="hint" id="inapp-help"></p>
+  </div>
+  <div id="a2hs" class="notice info" hidden>
+    <b class="t">📲 홈 화면에 추가하고 앱처럼 쓰세요</b>
+    <div id="a2hs-body"></div>
+    <div class="acts"><button class="btn" id="a2hs-install" hidden>홈 화면에 추가</button><button class="btn ghost" id="a2hs-close">닫기</button></div>
+  </div>
   <p>기록은 <b>이 기기의 브라우저에만</b> 저장됩니다(서버 전송 없음). 기기를 바꾸거나 브라우저 기록을 지우기 전에는 아래 <b>백업</b>을 받아 두세요. · <a href="./">가이드 본문 보기</a></p>
 </header>
 
@@ -341,6 +364,46 @@ $('f-import').onchange = async e => {
     if (confirm('지금 기기의 기록을 백업 파일 내용으로 바꿀까요?')) { S = d; S.exp ??= []; S.weeks ??= {}; save(); render(); }
   } catch { alert('올바른 백업 파일이 아닙니다.'); }
   e.target.value = '';
+};
+
+// ---- 모바일: 인앱 브라우저 감지 / 홈 화면 추가 안내 ----
+const ua = navigator.userAgent;
+const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/.test(ua);
+const inApp = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|everytimeApp|DaumApps|wv\)/i.test(ua);
+const isKakao = /KAKAOTALK/i.test(ua);
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+if (inApp) {
+  $('inapp').hidden = false;
+  $('inapp-help').textContent = isKakao ? '버튼이 안 되면 오른쪽 아래(또는 위) ⋮ 메뉴 → "다른 브라우저로 열기"를 누르세요.'
+    : '버튼이 안 되면 메뉴(⋮ 또는 ···)에서 "브라우저로 열기"를 누르거나, 주소를 복사해 크롬/사파리에 붙여 넣으세요.';
+  $('inapp-open').onclick = () => {
+    const url = location.href.split('#')[0];
+    if (isKakao) location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+    else if (isAndroid) location.href = `intent://${url.replace(/^https?:\/\//, '')}#Intent;scheme=https;package=com.android.chrome;end`;
+    else $('inapp-copy').click();
+  };
+  $('inapp-copy').onclick = async () => {
+    try { await navigator.clipboard.writeText(location.href.split('#')[0]); alert('주소를 복사했어요. 사파리나 크롬 주소창에 붙여 넣으세요.'); }
+    catch { prompt('이 주소를 길게 눌러 복사하세요', location.href.split('#')[0]); }
+  };
+} else if (!standalone && (isIOS || isAndroid) && !localStorage.getItem(KEY + '-a2hs-hide')) {
+  $('a2hs').hidden = false;
+  $('a2hs-body').innerHTML = isIOS
+    ? `<ol><li><b>사파리</b>에서 아래쪽(또는 위쪽) <b>공유 버튼</b>(□↑)을 누릅니다</li><li><b>홈 화면에 추가</b>를 누릅니다</li><li>이후에는 <b>홈 화면의 '공부 도구' 아이콘으로만</b> 여세요</li></ol>
+       <p class="hint">아이폰은 홈 화면 앱과 사파리의 기록이 따로 저장됩니다. 사파리에서 이미 기록했다면 아래 <b>백업 파일 받기</b> → 홈 화면 앱에서 <b>백업 불러오기</b>로 옮기세요. 홈 화면 앱에서 쓰면 7일이 지나도 기록이 지워지지 않아요.</p>`
+    : `<ol><li>크롬 오른쪽 위 <b>⋮ 메뉴</b>를 누릅니다</li><li><b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 누릅니다</li><li>이후에는 홈 화면의 '공부 도구' 아이콘으로 여세요</li></ol>`;
+  $('a2hs-close').onclick = () => { $('a2hs').hidden = true; localStorage.setItem(KEY + '-a2hs-hide', '1'); };
+}
+let installEvt;
+addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); installEvt = e;
+  if (!$('a2hs').hidden) $('a2hs-install').hidden = false;
+});
+$('a2hs-install').onclick = async () => {
+  if (!installEvt) return;
+  installEvt.prompt(); const { outcome } = await installEvt.userChoice;
+  if (outcome === 'accepted') $('a2hs').hidden = true;
 };
 
 function render() { renderDaily(); renderReview(); renderExp(); renderWeek(); }
