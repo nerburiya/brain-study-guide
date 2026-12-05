@@ -51,9 +51,9 @@ hr{display:none}
 .tiles a:hover{transform:translateY(-2px)}
 .tiles a:last-child:nth-child(odd){grid-column:span 2}
 .tiles span{font-size:28px;display:block}.tiles b{display:block;font-size:17px;margin-top:4px}.tiles small{color:var(--muted);font-size:13px;line-height:1.5;display:block}
-#s8 ol{list-style:none;padding:0;counter-reset:k;display:grid;gap:8px}
-#s8 li{counter-increment:k;display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:12px 14px;margin:0}
-#s8 li::before{content:counter(k);flex:none;width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+#s8 ol,#first ol{list-style:none;padding:0;counter-reset:k;display:grid;gap:8px}
+#s8 li,#first li{counter-increment:k;display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:12px 14px;margin:0}
+#s8 li::before,#first li::before{content:counter(k);flex:none;width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
 details{background:var(--card);border-radius:20px;padding:16px 20px;box-shadow:var(--shadow);margin-top:16px}
 summary{font-weight:800;cursor:pointer}
 details ol{font-size:14px;padding-left:20px}details a{color:var(--fg);text-decoration:none}details a:hover{color:var(--v)}
@@ -88,6 +88,15 @@ footer{color:var(--muted);font-size:13px;margin:24px 4px;line-height:1.6}
 </header>
 <nav class="chips"><a href="#s0">💡 먼저 알아 둘 것</a><a href="#s1">🧠 뇌는 이렇게 배운다</a><a href="#s2">🏠 방학 학습 습관 형성 방안</a><a href="#s3">📈 성적 향상 공부법 제언</a><a href="#s4">😴 컨디션 관리</a><a href="#shorts">🎬 쇼츠 잘 보는 법</a><a href="#s5">🔥 동기와 미루기 처방</a><a href="#s6">✍️ 실행 도구</a><a href="#s7">👨‍👩‍👧 학부모님께</a><a href="#s8">📌 한 장 요약</a></nav>
 <main>
+<section class="sec" id="first"><h2><span class="n">⚠️</span><span><small>START</small>처음 열 때 꼭 지켜 주세요</span></h2>
+<ol>
+<li><div><strong>카톡에서 바로 쓰지 말고</strong> 오른쪽 위 메뉴에서 <strong>"다른 브라우저로 열기"</strong>를 눌러 크롬이나 사파리로 여세요. 카톡 안에서 쓰면 기록이 사라질 수 있어요.</div></li>
+<li><div><strong>홈 화면에 추가</strong>하고 앞으로는 그 아이콘으로 여세요. 앱처럼 쓸 수 있어요.<br>
+· 아이폰: 사파리 아래쪽 공유 버튼(□↑) → 홈 화면에 추가<br>
+· 안드로이드: 크롬 오른쪽 위 ⋮ → 홈 화면에 추가</div></li>
+<li><div>시크릿 모드에서는 쓰지 마세요. 창을 닫으면 기록이 지워져요.</div></li>
+</ol>
+</section>
 <div class="intro"><blockquote>
 <p><strong>읽는 사람</strong>: 고등학생 (8장은 가정에서 함께 도와주실 학부모님께 드리는 글입니다)<br />
 <strong>근거</strong>: 유튜브 채널 「장동선의 궁금한 뇌」 영상 26편 + 예습 관련 학습과학 연구 3편<br />
